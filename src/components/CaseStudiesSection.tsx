@@ -12,6 +12,7 @@ const CATEGORIES: ProjectCategory[] = [
   "All",
   "AI Agents & Audits",
   "AI Products",
+  "Excel & BI Automation",
   "Predictive AI",
 ];
 
@@ -68,10 +69,12 @@ export function CaseStudiesSection() {
         </div>
 
         <div className="mt-9 grid gap-6 lg:grid-cols-2">
-          {visible.map((project) => (
+          {visible.map((project, idx) => (
             <article
               key={project.id}
-              className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#fcfcfd] p-6 shadow-2xs transition hover:-translate-y-0.5 hover:border-stone-300 hover:bg-white hover:shadow-md"
+              className={`flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#fcfcfd] p-6 shadow-2xs transition hover:-translate-y-0.5 hover:border-stone-300 hover:bg-white hover:shadow-md ${
+                visible.length % 2 === 1 && idx === visible.length - 1 ? "lg:col-span-2" : ""
+              }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">

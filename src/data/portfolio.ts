@@ -1,4 +1,9 @@
-export type ProjectCategory = "All" | "AI Agents & Audits" | "AI Products" | "Predictive AI";
+export type ProjectCategory =
+  | "All"
+  | "AI Agents & Audits"
+  | "AI Products"
+  | "Excel & BI Automation"
+  | "Predictive AI";
 
 export interface EngagementOffer {
   id: string;
@@ -9,10 +14,11 @@ export interface EngagementOffer {
   summary: string;
   deliverables: string[];
   stack: string[];
+  formScope: string;
 }
 
 export interface CaseStudy {
-  id: "sahara" | "biteops" | "finsight-ai" | "metrocast";
+  id: "sahara" | "biteops" | "finsight-ai" | "metrocast" | "ops-automation";
   tag: string;
   name: string;
   title: string;
@@ -57,11 +63,11 @@ export interface PolicyScenarioPreset {
 
 export const PROFILE = {
   name: "Sohail Sarwar",
-  studioLabel: "AI & Agentic Systems",
-  roleLabel: "AI & Agentic Systems Engineer",
+  studioLabel: "AI, Automation & Data Systems",
+  roleLabel: "AI & Automation Systems Engineer",
   handle: "agentic-liahos",
   subheadline:
-    "I design and ship rule-enforced AI agents, automated audit pipelines, and full-stack AI apps for founders and operations teams who cannot afford unpredictable outputs.",
+    "I build rule-enforced AI agents, automated Excel & invoice pipelines, and full-stack web and mobile AI apps—for businesses automating manual ops and founders shipping reliable products.",
   location: "Lahore, Pakistan • Working Globally",
   githubUrl: "https://github.com/agentic-liahos",
   linkedinUrl: "https://www.linkedin.com/in/agentic-liahos/",
@@ -71,17 +77,17 @@ export const PROFILE = {
     {
       title: "Business Rules Enforced in Code",
       detail:
-        "Spending limits, allowlists, and human sign-offs live in deterministic software—never left to prompt luck.",
+        "Spending limits, allowlists, and human-in-the-loop approvals live in software—never left to prompt luck.",
     },
     {
-      title: "Zero Hallucinated Calculations",
+      title: "Zero Hallucinated Math or Spreadsheets",
       detail:
-        "AI extracts intent and explains findings; tested calculation engines own all financial and user metrics.",
+        "AI parses documents and explains issues; verified Python, Power Query, and SQL code handles all numbers.",
     },
     {
-      title: "Clean IP & Maintainable Handoff",
+      title: "Clean Handover & SOP Walkthrough",
       detail:
-        "You own the full codebase, automated test suite, and audit logging—with zero third-party wrapper lock-in.",
+        "You own the full repository, automated tests, and clear handover guide so your team runs it independently.",
     },
   ],
   proofStrip: [
@@ -92,82 +98,85 @@ export const PROFILE = {
       detail: "Rule-enforced autonomous task assistant",
     },
     {
-      name: "BiteOps",
-      slug: "/work/biteops",
-      metric: "100% Exact Targets",
-      detail: "Precision nutrition & AI coaching engine",
-    },
-    {
       name: "FinSight AI",
       slug: "/work/finsight-ai",
       metric: "5-Point Auto Audit",
       detail: "Automated invoice & PO verification",
     },
     {
-      name: "MetroCast",
-      slug: "/work/metrocast",
-      metric: "#1 of 6 Models",
-      detail: "Up to 16% lower error vs. benchmarks",
+      name: "BiteOps",
+      slug: "/work/biteops",
+      metric: "100% Exact Targets",
+      detail: "Precision nutrition & AI coaching engine",
+    },
+    {
+      name: "OpsFlow",
+      slug: "/work/ops-automation",
+      metric: "700K+ Rows Automated",
+      detail: "Excel cleanup, ETL & Power BI reporting",
     },
   ],
 };
 
 export const WHO_I_BUILD_FOR = [
   {
-    audience: "Founders Shipping AI Products",
-    need: "Need a working web or mobile MVP that doesn't hallucinate core numbers, leak keys, or break offline.",
+    audience: "Businesses Automating Excel & Ops",
+    need: "Tired of manual Excel copy-paste, broken reconciliation sheets, and slow weekly reporting across CSVs or emails.",
+    proof: "See OpsFlow",
+    href: "/work/ops-automation",
+  },
+  {
+    audience: "Teams Hardening AI Agents & APIs",
+    need: "Need FastAPI/Python AI workflows, email/invoice parsers, or agents with strict human approvals and prompt-injection safety.",
+    proof: "See Sahara & FinSight AI",
+    href: "/work/sahara",
+  },
+  {
+    audience: "Founders Launching AI Products",
+    need: "Need a clean Next.js web app or Flutter mobile MVP with encrypted data, server-side AI keys, and zero hallucinated math.",
     proof: "See BiteOps",
-  },
-  {
-    audience: "Operations & Finance Teams",
-    need: "Need automated document, invoice, or compliance verification with clear plain-English exception trails.",
-    proof: "See FinSight AI",
-  },
-  {
-    audience: "Teams Hardening AI Agents",
-    need: "Need strict spending caps, scam protection, and human-in-the-loop approvals before an agent acts.",
-    proof: "See Sahara",
+    href: "/work/biteops",
   },
 ];
 
 export const FAILURE_CONTRAST = [
   {
     risk: "Safety lives inside the AI prompt",
-    naive: "Urgent wording, long conversations, or tricky inputs push the model past intended spending or access limits.",
-    mine: "A hard code gate inspects every requested action first—unauthorized transactions are blocked before execution.",
+    naive: "Urgent wording, long conversations, or tricky inputs push an agent past intended spending or access limits.",
+    mine: "A hard code gate inspects every requested tool call first—unauthorized actions are blocked before execution.",
   },
   {
-    risk: "AI calculates totals, pricing, or rules",
-    naive: "Small numeric drift, missed duplicate bills, and inconsistent targets quietly break customer and finance trust.",
-    mine: "AI handles natural language and visual parsing; verified deterministic code computes every number and tolerance check.",
+    risk: "AI calculates prices, macros, or spreadsheets",
+    naive: "Silent arithmetic drift, duplicate bills, and broken formula logic quietly break finance and operational trust.",
+    mine: "AI handles natural language and PDF/image parsing; verified Python, SQL, and Power Query run every calculation.",
   },
   {
-    risk: "No clear record when an agent acts",
-    naive: "Teams are stuck reading raw chat logs when a client asks why an action was approved or rejected.",
-    mine: "Every single decision generates a structured audit entry showing exact rule checks, thresholds, and sign-off status.",
+    risk: "No clear record when automation runs",
+    naive: "Teams waste hours digging through raw logs or broken sheets when a client asks what happened.",
+    mine: "Every run generates a clean audit log and exception report showing what passed, paused for review, or failed.",
   },
 ];
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "sahara",
-    tag: "AUTONOMOUS AGENT SAFETY",
+    tag: "AI AGENT GUARDRAILS • HITL",
     name: "Sahara",
     title: "Sahara — Rule-Enforced AI Task Assistant",
     subtitle:
-      "Letting AI complete everyday tasks for users without risking unauthorized spending or social-engineering scams.",
+      "Multi-step agent workflows with structured tool calling, scam protection, and human-in-the-loop approval before money moves.",
     category: "AI Agents & Audits",
     focusMetric: "0 Unapproved Actions",
     focusLabel: "Every request clears hard caps, allowlists & family approval before running.",
     image: "/assets/sahara-architecture.jpg",
     imageAlt: "SAHARA 4-stage policy-gated agentic architecture diagram",
     whyPromptOnlyFails:
-      "Prompt-based instructions degrade under urgency framing or social engineering—making pure LLM agents unsafe near real money.",
+      "Prompt-based instructions degrade under urgency framing or indirect prompt injection—making unguarded AI agents unsafe near real money.",
     architecture: [
       "Accessible Next.js / TypeScript frontend featuring voice flow and minimum 56px tap targets.",
-      "Zero-LLM FastAPI Policy Gate returning ALLOW, NEEDS_APPROVAL, or DENY on every request.",
+      "Zero-LLM FastAPI Policy Gate returning ALLOW, NEEDS_APPROVAL, or DENY on every action.",
       "Deterministic checks for per-action caps, daily spending limits, allowlisted destinations, and time windows.",
-      "Scam Shield layer plus 30+ table-driven PyTest cases and Playwright end-to-end tests.",
+      "Scam Shield filter plus 30+ table-driven PyTest cases and Playwright end-to-end verification.",
     ],
     verifiedImpact: [
       "Zero prompt-dependent safety decisions across sensitive execution paths.",
@@ -176,21 +185,44 @@ export const CASE_STUDIES: CaseStudy[] = [
     stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PyTest", "Playwright"],
   },
   {
+    id: "finsight-ai",
+    tag: "DOCUMENT & INVOICE AUTOMATION",
+    name: "FinSight AI",
+    title: "FinSight AI — Automated Invoice & PO Auditor",
+    subtitle:
+      "Extracting vendor bills against purchase orders, catching overcharges and duplicates automatically, and drafting plain-English audit notes.",
+    category: "AI Agents & Audits",
+    focusMetric: "5-Point Automated Audit",
+    focusLabel: "Vendor auth, PO match, price variance, delivery check & duplicate detection in one flow.",
+    whyPromptOnlyFails:
+      "Asking an LLM to audit invoice tables directly causes overlooked cent variances, missed duplicate invoice IDs, and unrepeatable outputs.",
+    architecture: [
+      "5-stage deterministic verification engine checking vendor authorization, PO matching, pricing tolerance, goods receipt, and duplicates.",
+      "Google Gemini API strictly grounded on verified engine output to draft readable compliance summaries for reviewers.",
+      "Interactive audit console protected by automated PyTest regression suites.",
+    ],
+    verifiedImpact: [
+      "Eliminates manual spreadsheet cross-checking while preserving 100% deterministic numeric accuracy.",
+      "Delivers plain-English discrepancy notes aligned directly with internal finance policies.",
+    ],
+    stack: ["Python", "Streamlit", "Google Gemini API", "PyTest", "Rule Engine"],
+  },
+  {
     id: "biteops",
-    tag: "PRECISION CONSUMER AI",
+    tag: "FULL-STACK AI PRODUCT MVP",
     name: "BiteOps",
     title: "BiteOps — Precision Nutrition & AI Coaching Engine",
     subtitle:
-      "Pairing multimodal AI food recognition with deterministic nutrition math and private offline-first storage so targets are never hallucinated.",
+      "Pairing multimodal AI food recognition with deterministic nutrition math and encrypted offline storage so user targets are never hallucinated.",
     category: "AI Products",
     focusMetric: "100% Deterministic Targets",
     focusLabel: "AI estimates meals & coaches; verified calculation engines own every macro.",
     whyPromptOnlyFails:
-      "Pure AI coaching chatbots miscalculate calorie progressions, lose data on weak connections, and expose API keys or private photo metadata.",
+      "Pure AI coaching chatbots miscalculate calorie progressions, break on weak mobile connections, and expose API keys or private photo GPS tags.",
     architecture: [
       "Local-first Flutter / Riverpod architecture backed by Drift SQLite with 256-bit SQLCipher encryption and offline UUID sync.",
       "Client-side EXIF/GPS image stripping ensures location metadata never leaves the user's phone.",
-      "Decoupled pipeline: Gemini multimodal API estimates meal contents while tested deterministic code computes macro targets (4P+4C+9F).",
+      "Decoupled pipeline: Gemini multimodal API estimates meal contents while tested code computes macro targets (4P+4C+9F).",
       "Mandatory user confirmation step before logging AI estimates, proxied via rate-limited Supabase Edge Functions with 4-way RLS.",
     ],
     verifiedImpact: [
@@ -200,31 +232,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     stack: ["Flutter", "Dart", "Riverpod", "Drift SQLCipher", "Supabase", "Gemini API"],
   },
   {
-    id: "finsight-ai",
-    tag: "FINANCE & AUDIT AUTOMATION",
-    name: "FinSight AI",
-    title: "FinSight AI — Automated Invoice & Compliance Auditor",
-    subtitle:
-      "Catching vendor mismatches, duplicate bills, and contract overcharges automatically—paired with plain-English audit explanations.",
-    category: "AI Agents & Audits",
-    focusMetric: "5-Point Automated Audit",
-    focusLabel: "Vendor auth, PO match, price variance, delivery check & duplicate detection in one flow.",
-    whyPromptOnlyFails:
-      "Asking an LLM to audit invoice tables directly leads to overlooked cent variances, missed duplicate invoice IDs, and unrepeatable decisions.",
-    architecture: [
-      "5-stage deterministic verification engine checking vendor authorization, PO matching, pricing tolerance, goods receipt, and duplicates.",
-      "Google Gemini API strictly grounded on verified engine output to draft readable compliance summaries for reviewers.",
-      "Interactive Streamlit audit console protected by automated PyTest regression suites.",
-    ],
-    verifiedImpact: [
-      "Eliminates manual spreadsheet cross-checking while preserving 100% deterministic numeric accuracy.",
-      "Delivers plain-English discrepancy notes aligned directly with internal finance policies.",
-    ],
-    stack: ["Python", "Streamlit", "Google Gemini API", "PyTest", "Deterministic Rules"],
-  },
-  {
     id: "metrocast",
-    tag: "PREDICTIVE NETWORK AI",
+    tag: "PREDICTIVE FORECASTING AI",
     name: "MetroCast (HGT-Traffic)",
     title: "MetroCast (HGT-Traffic) — Multi-Horizon Forecasting Engine",
     subtitle:
@@ -243,102 +252,128 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     verifiedImpact: [
       "Ranked #1 across 6 tested architectures—cutting error up to 14.3% on METR-LA and 16.3% on PEMS-BAY vs. STGCN.",
-      "Beat Graph WaveNet, DCRNN, AGCRN, ASTGCN, and STGCN with confirmed statistical significance (Wilcoxon p < 0.05 & 10,000 moving-block bootstrap CIs).",
+      "Beat Graph WaveNet, DCRNN, AGCRN, ASTGCN, and STGCN with confirmed statistical significance (Wilcoxon p < 0.05 & Bootstrap CIs).",
     ],
     stack: ["Python", "PyTorch", "Graph Neural Networks", "Transformers", "Bootstrap CIs"],
+  },
+  {
+    id: "ops-automation",
+    tag: "EXCEL, POWER BI & OPS AUTOMATION",
+    name: "OpsFlow",
+    title: "OpsFlow — Automated Excel, Power Query & BI Reporting",
+    subtitle:
+      "Eliminating copy-paste spreadsheets, duplicate entries, and slow daily closings with automated Python/VBA cleanup and executive Power BI dashboards.",
+    category: "Excel & BI Automation",
+    focusMetric: "700K+ Rows Automated • 20% Faster Closing",
+    focusLabel: "Proven across regulated banking VBA macros and multi-year clinical & hiring datasets.",
+    whyPromptOnlyFails:
+      "Manual spreadsheets and fragile copy-paste macros break silently on messy CSVs, inconsistent dates, and multi-department reporting refreshes.",
+    architecture: [
+      "Automated Excel VBA macros & Power Query M transformations eliminating manual daily reconciliation and formula errors.",
+      "Healthcare & Job-Market Power BI star-schema models processing 700,000+ operational records with DAX KPI measures and drill-through views.",
+      "Python (Pandas) ingestion scripts normalizing messy CSV/Excel dumps with automated deduplication and bottleneck alerts.",
+    ],
+    verifiedImpact: [
+      "Reduced daily branch reconciliation closing latency by 20% with zero audit discrepancies.",
+      "Isolated an 11% YoY clinical waitlist surge and 168-day department bottleneck across 700K+ records for resource reallocation.",
+    ],
+    stack: ["Excel / VBA", "Power BI (DAX)", "Power Query", "Python (Pandas)", "SQL"],
   },
 ];
 
 export const ENGAGEMENTS: EngagementOffer[] = [
   {
-    id: "guardrail-sprint",
-    code: "01 / HARDEN EXISTING AI",
-    timeline: "1–2 Week Sprint",
-    title: "AI Guardrail & Reliability Audit",
-    idealFor: "Teams whose AI prototype breaks on real user inputs",
+    id: "excel-bi-automation",
+    code: "01 / SPREADSHEET & OPS",
+    timeline: "Fast Turnaround",
+    title: "Excel, Power BI & Business Automation",
+    idealFor: "SMBs & ops teams replacing manual spreadsheets",
     summary:
-      "Separate business logic from prompts, add hard spending/permission checks, and lock behavior behind automated regression tests.",
+      "Automate messy Excel/Google Sheets, daily reconciliations, email/PDF-to-Sheet parsing, and live Power BI KPI dashboards with clear SOP handovers.",
     deliverables: [
-      "Deterministic rule & approval layer decoupled from LLM prompts",
-      "Structured tool-calling validation and safe error fallbacks",
-      "Automated test suite protecting critical edge cases",
+      "Automated Excel VBA / Power Query / Python data cleanup & deduplication",
+      "Executive Power BI (DAX) or Sheets dashboards with scheduled refreshes",
+      "Email/PDF invoice-to-tracker automation & team handover guide",
+    ],
+    stack: ["Excel / VBA", "Power BI", "Python", "SQL"],
+    formScope: "Excel, Sheets & Business Automation",
+  },
+  {
+    id: "guardrail-sprint",
+    code: "02 / AI AGENTS & APIS",
+    timeline: "1–2 Week Sprint",
+    title: "AI Agent Workflows, FastAPI & Safety Audits",
+    idealFor: "Teams automating workflows or hardening fragile AI",
+    summary:
+      "Build production FastAPI AI backends, tool-calling agents with human approval gates, prompt-injection defenses, and automated pytest evaluation.",
+    deliverables: [
+      "FastAPI microservices & structured LLM tool-calling pipelines",
+      "Deterministic policy gates, HITL approvals & retry/audit logging",
+      "Automated PyTest / Playwright suites protecting critical edge cases",
     ],
     stack: ["Python", "FastAPI", "OpenAI / Gemini", "PyTest"],
+    formScope: "AI Agent Workflows, APIs & Guardrails",
   },
   {
     id: "ai-mvp-build",
-    code: "02 / LAUNCH NEW PRODUCT",
+    code: "03 / PRODUCT MVPS",
     timeline: "2–4 Week Build",
     title: "End-to-End AI Web or Mobile MVP",
     idealFor: "Founders shipping a clean, trustworthy product fast",
     summary:
-      "Full build of customer-facing AI software—from responsive Next.js interfaces to encrypted offline-first Flutter apps.",
+      "Full build of customer-facing AI software—from responsive Next.js interfaces to encrypted offline-first Flutter apps with server-side AI keys.",
     deliverables: [
       "Production frontend (Next.js) or cross-platform mobile app (Flutter)",
-      "Secure server-side AI proxy (zero API keys on client devices)",
-      "Human-in-the-loop review UX & transparent activity logging",
+      "Secure Supabase / Edge Function AI proxy (zero client-exposed keys)",
+      "User review UX, role permissions & transparent activity logs",
     ],
     stack: ["Next.js", "TypeScript", "Flutter", "Supabase"],
-  },
-  {
-    id: "ml-data-systems",
-    code: "03 / AUTOMATE & FORECAST",
-    timeline: "Scoped Build",
-    title: "Verification Workflows & Predictive ML",
-    idealFor: "Operations, finance & data-intensive teams",
-    summary:
-      "Automate document/invoice checks, messy data pipelines, and custom forecasting models validated against strong baselines.",
-    deliverables: [
-      "Automated Python & SQL cleaning and reconciliation workflows",
-      "Custom PyTorch forecasting models tested with rigorous benchmarks",
-      "Plain-English discrepancy explanations & decision logs",
-    ],
-    stack: ["Python", "PyTorch", "SQL", "Pandas"],
+    formScope: "AI Web or Mobile MVP (Next.js / Flutter)",
   },
 ];
 
 export const DELIVERY_PROCESS = [
   {
     step: "01",
-    title: "Separate Rules From AI",
+    title: "Map Bottlenecks & Rules",
     detail:
-      "We define exactly what must stay 100% deterministic (money, approvals, formulas) and where the LLM creates leverage.",
+      "Identify manual copy-paste work or risky AI steps so deterministic code owns calculations, approvals, and data integrity.",
   },
   {
     step: "02",
-    title: "Build Around Explicit Contracts",
+    title: "Build Clean Pipelines & APIs",
     detail:
-      "Engineer clean APIs, typed schemas, and rule gates backed by automated tests instead of brittle glue code.",
+      "Engineer modular Python, Excel/Power BI, or Next.js/FastAPI workflows tested against messy real-world inputs.",
   },
   {
     step: "03",
-    title: "Ship With Full Traceability",
+    title: "Hand Over With Clear SOPs",
     detail:
-      "Hand over a clean repository with audit logging and clear docs your team owns completely.",
+      "Deliver tested code, audit logs, and straightforward documentation or walkthroughs your team can run immediately.",
   },
 ];
 
 export const AUTHORITY_PILLARS: AuthorityPillar[] = [
   {
-    domain: "FINANCIAL RIGOR",
-    title: "Zero-Discrepancy Operations Background",
+    domain: "FINANCIAL & EXCEL RIGOR",
+    title: "Zero-Discrepancy Banking & VBA Automation",
     org: "Previously Allied Bank Limited",
     summary:
-      "Before moving full-time into AI engineering, I worked inside central-bank-audited daily reconciliation—building instincts for exact math, audit logs, and approval gates.",
+      "Worked inside central-bank-audited daily reconciliation and built Excel VBA automation—so whether you need spreadsheet cleanup or financial AI guardrails, numbers stay exact.",
     proofPoints: [
-      "Maintained zero audit discrepancies across 300+ daily Core Banking transactions.",
-      "Automated recurring branch reconciliation sheets, cutting closing latency by 20%.",
+      "Maintained zero discrepancies across 300+ daily Core Banking transactions.",
+      "Built Excel VBA reconciliation macros that cut daily branch closing latency by 20%.",
     ],
   },
   {
-    domain: "ENTERPRISE AI",
-    title: "Automated Enterprise Verification",
-    org: "NETSOL Technologies Pakistan",
+    domain: "ENTERPRISE AI & BI",
+    title: "Automated Verification & 700K+ Row Pipelines",
+    org: "NETSOL Technologies • Power BI & Python",
     summary:
-      "Built the FinSight AI accounts-payable audit workflow and modular Python data pipelines inside one of Pakistan's flagship enterprise software organizations.",
+      "Built the FinSight AI accounts-payable audit workflow alongside multi-year Power Query/Power BI pipelines handling 700K+ operational records.",
     proofPoints: [
       "Paired a 5-stage deterministic rule engine with grounded Gemini explanations.",
-      "Protected financial tolerance logic behind automated PyTest suites.",
+      "Transformed raw clinical and job-market dumps into decision-ready Power BI models.",
     ],
   },
   {
@@ -346,9 +381,9 @@ export const AUTHORITY_PILLARS: AuthorityPillar[] = [
     title: "Mathematics & Benchmarked ML",
     org: "MS Data Science • BS Mathematics",
     summary:
-      "Formal mathematical training means every forecasting model and workflow is measured against strong baselines—never judged on vibes.",
+      "Formal quantitative training means every forecasting model and automation pipeline is measured rigorously against strong baselines.",
     proofPoints: [
-      "Built MetroCast (HGT-Traffic), ranking #1 across 6 tested architectures.",
+      "Built MetroCast (HGT-Traffic), ranking #1 across 6 tested forecasting models.",
       "Validated improvements across 17,000+ test windows with strict statistical testing.",
     ],
   },

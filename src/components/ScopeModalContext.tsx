@@ -57,7 +57,7 @@ export function ScopeModalProvider({ children }: { children: React.ReactNode }) 
                   Direct Advisory • 24h Response
                 </p>
                 <h2 id="quick-scope-title" className="mt-1 text-xl font-bold text-[#0b0f18]">
-                  Scope Your AI Project
+                  Tell Me What You Want to Automate or Build
                 </h2>
               </div>
               <button

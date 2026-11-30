@@ -93,7 +93,7 @@ export function EngagementsSection() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => openScopeModal(offer.title)}
+                  onClick={() => openScopeModal(offer.formScope)}
                   className="text-xs font-bold text-blue-800 hover:underline"
                 >
                   Scope this →

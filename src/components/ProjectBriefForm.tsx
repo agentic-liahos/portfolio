@@ -4,12 +4,26 @@ import { useState, FormEvent } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
+export const SCOPE_OPTIONS = [
+  "Excel, Sheets & Business Automation",
+  "AI Agent Workflows, APIs & Guardrails",
+  "AI Web or Mobile MVP (Next.js / Flutter)",
+  "Document / Invoice & Data Pipelines",
+  "Power BI & Executive Dashboards",
+  "Other / Custom Request",
+] as const;
+
 interface Props {
   defaultScope?: string;
   compact?: boolean;
 }
 
 export function ProjectBriefForm({ defaultScope, compact = false }: Props) {
+  const [selectedScope, setSelectedScope] = useState<string>(
+    defaultScope && SCOPE_OPTIONS.includes(defaultScope as (typeof SCOPE_OPTIONS)[number])
+      ? defaultScope
+      : SCOPE_OPTIONS[0]
+  );
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -109,16 +123,20 @@ export function ProjectBriefForm({ defaultScope, compact = false }: Props) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-semibold text-stone-700">Engagement Type</label>
+          <label className="block text-xs font-semibold text-stone-700">
+            What Do You Need Built or Automated?
+          </label>
           <select
             name="scope"
-            defaultValue={defaultScope ?? "AI Guardrail & Reliability Audit"}
+            value={selectedScope}
+            onChange={(e) => setSelectedScope(e.target.value)}
             className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-[#0b0f18] focus:border-blue-700 focus:outline-none"
           >
-            <option>AI Guardrail &amp; Reliability Audit</option>
-            <option>End-to-End AI Web or Mobile MVP</option>
-            <option>Verification Workflows &amp; Predictive ML</option>
-            <option>Ongoing AI Technical Advisory</option>
+            {SCOPE_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
           </select>
         </div>
         <div>
@@ -134,15 +152,32 @@ export function ProjectBriefForm({ defaultScope, compact = false }: Props) {
         </div>
       </div>
 
+      {selectedScope === "Other / Custom Request" ? (
+        <div>
+          <label className="block text-xs font-semibold text-stone-700">
+            Specify Your Custom Project / Request
+          </label>
+          <input
+            required
+            name="custom_scope"
+            type="text"
+            placeholder="e.g., Connect Gmail invoices to Google Sheets, or custom Python scraper"
+            className="mt-1.5 w-full rounded-xl border border-blue-400 bg-white px-3.5 py-2.5 text-sm text-[#0b0f18] focus:border-blue-700 focus:outline-none"
+          />
+        </div>
+      ) : (
+        <input type="hidden" name="custom_scope" value="" />
+      )}
+
       <div>
         <label className="block text-xs font-semibold text-stone-700">
-          Workflow &amp; Bottleneck Summary
+          Describe Your Workflow, Idea, or Bottleneck
         </label>
         <textarea
           required
           name="message"
           rows={compact ? 3 : 4}
-          placeholder="What AI system or automation are you building, and what reliability or delivery challenge do you need solved?"
+          placeholder="Tell me what manual work, spreadsheet, API, or AI product you want to build or automate—any budget or rough goal helps."
           className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-[#0b0f18] focus:border-blue-700 focus:outline-none"
         />
       </div>
@@ -153,7 +188,7 @@ export function ProjectBriefForm({ defaultScope, compact = false }: Props) {
         className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0b0f18] px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
-        {submitting ? "Submitting Brief..." : "Submit Project Brief"}
+        {submitting ? "Submitting Brief..." : "Send Project Inquiry"}
       </button>
     </form>
   );

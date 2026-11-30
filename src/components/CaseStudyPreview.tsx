@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Lock, ShieldCheck, TrendingDown } from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileSpreadsheet, Lock, ShieldCheck, TrendingDown } from "lucide-react";
 import { CaseStudy } from "@/data/portfolio";
 
 interface Props {
@@ -99,6 +99,34 @@ export function CaseStudyPreview({ id }: Props) {
             <span className="inline-flex items-center gap-1 rounded bg-amber-50 px-2 py-1 text-amber-900">
               <AlertTriangle className="h-3 w-3" /> Over 2% Cap
             </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "ops-automation") {
+    return (
+      <div className="rounded-xl border border-slate-200/80 bg-[#f7f6f2] p-4">
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="font-mono font-semibold text-slate-500">EXCEL &amp; BI PIPELINE</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-900">
+            <FileSpreadsheet className="h-3 w-3" />
+            ZERO COPY-PASTE
+          </span>
+        </div>
+        <div className="mt-3 grid gap-2 rounded-lg border border-slate-200 bg-white p-3.5 shadow-2xs sm:grid-cols-3">
+          <div className="rounded bg-slate-50 px-2.5 py-2 text-[11px]">
+            <div className="font-bold text-[#0b0f18]">Messy CSV / Excel</div>
+            <div className="text-[10px] text-slate-500">Duplicates &amp; #REF! fixed</div>
+          </div>
+          <div className="rounded bg-slate-50 px-2.5 py-2 text-[11px]">
+            <div className="font-bold text-[#0b0f18]">VBA / Power Query</div>
+            <div className="text-[10px] text-slate-500">20% faster daily close</div>
+          </div>
+          <div className="rounded bg-blue-50 px-2.5 py-2 text-[11px]">
+            <div className="font-bold text-blue-900">Power BI KPIs</div>
+            <div className="text-[10px] text-blue-700">168-day bottleneck found</div>
           </div>
         </div>
       </div>

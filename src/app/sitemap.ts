@@ -12,5 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/work/biteops`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/work/finsight-ai`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/work/metrocast`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/work/ops-automation`, lastModified, changeFrequency: "monthly", priority: 0.9 },
   ];
 }

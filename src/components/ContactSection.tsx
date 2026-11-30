@@ -14,13 +14,14 @@ export function ContactSection() {
               Start an Engagement
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0b0f18] sm:text-3xl">
-              Scope Your AI System or{" "}
-              <span className="font-editorial font-normal italic text-blue-800">Guardrail</span>{" "}
-              Audit
+              Tell Me What You Want to{" "}
+              <span className="font-editorial font-normal italic text-blue-800">Automate</span>{" "}
+              or Build
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-stone-600">
-              Tell me what workflow you&apos;re automating, where current LLM outputs feel fragile,
-              and your target launch window. I reply directly within 24 hours.
+              Whether it&apos;s replacing manual Excel sheets, wiring an AI workflow with strict
+              approvals, or launching an MVP—tell me your bottleneck and I&apos;ll reply within 24
+              hours.
             </p>
 
             <div className="mt-6 space-y-2.5">

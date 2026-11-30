@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BiteOpsMvp } from "@/components/mvps/BiteOpsMvp";
 import { FinSightMvp } from "@/components/mvps/FinSightMvp";
 import { MetroCastMvp } from "@/components/mvps/MetroCastMvp";
+import { OpsAutomationMvp } from "@/components/mvps/OpsAutomationMvp";
 import { SaharaMvp } from "@/components/mvps/SaharaMvp";
 import { WorkPageShell } from "@/components/mvps/WorkPageShell";
 import { CASE_STUDIES } from "@/data/portfolio";
@@ -49,6 +50,7 @@ export default async function WorkProjectPage({
       {study.id === "biteops" && <BiteOpsMvp />}
       {study.id === "finsight-ai" && <FinSightMvp />}
       {study.id === "metrocast" && <MetroCastMvp />}
+      {study.id === "ops-automation" && <OpsAutomationMvp />}
     </WorkPageShell>
   );
 }
