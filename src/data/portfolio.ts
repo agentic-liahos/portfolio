@@ -85,10 +85,30 @@ export const PROFILE = {
     },
   ],
   proofStrip: [
-    { name: "Sahara", metric: "0 Unapproved Actions", detail: "Rule-enforced autonomous task assistant" },
-    { name: "BiteOps", metric: "100% Exact Targets", detail: "Precision nutrition & AI coaching engine" },
-    { name: "FinSight AI", metric: "5-Point Auto Audit", detail: "Automated invoice & PO verification" },
-    { name: "MetroCast", metric: "#1 of 6 Models", detail: "Up to 16% lower error vs. benchmarks" },
+    {
+      name: "Sahara",
+      slug: "/work/sahara",
+      metric: "0 Unapproved Actions",
+      detail: "Rule-enforced autonomous task assistant",
+    },
+    {
+      name: "BiteOps",
+      slug: "/work/biteops",
+      metric: "100% Exact Targets",
+      detail: "Precision nutrition & AI coaching engine",
+    },
+    {
+      name: "FinSight AI",
+      slug: "/work/finsight-ai",
+      metric: "5-Point Auto Audit",
+      detail: "Automated invoice & PO verification",
+    },
+    {
+      name: "MetroCast",
+      slug: "/work/metrocast",
+      metric: "#1 of 6 Models",
+      detail: "Up to 16% lower error vs. benchmarks",
+    },
   ],
 };
 

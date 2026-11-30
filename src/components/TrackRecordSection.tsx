@@ -2,7 +2,7 @@ import { AUTHORITY_PILLARS } from "@/data/portfolio";
 
 export function TrackRecordSection() {
   return (
-    <section id="track-record" className="border-b border-stone-200 bg-[#f7f6f2] py-16 sm:py-20">
+    <section id="track-record" className="border-b border-stone-200 bg-white py-14 sm:py-18">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-800">
@@ -23,7 +23,7 @@ export function TrackRecordSection() {
           {AUTHORITY_PILLARS.map((pillar) => (
             <div
               key={pillar.title}
-              className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-2xs"
+              className="rounded-2xl border border-stone-200/90 bg-[#f7f6f2]/55 p-6 shadow-2xs"
             >
               <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-800">
                 {pillar.domain}

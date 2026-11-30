@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, CheckCircle2, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Play, X } from "lucide-react";
 import { CaseStudyPreview } from "@/components/CaseStudyPreview";
+import { useScopeModal } from "@/components/ScopeModalContext";
 import { CASE_STUDIES, CaseStudy, ProjectCategory } from "@/data/portfolio";
 
 const CATEGORIES: ProjectCategory[] = [
@@ -16,6 +18,7 @@ const CATEGORIES: ProjectCategory[] = [
 export function CaseStudiesSection() {
   const [category, setCategory] = useState<ProjectCategory>("All");
   const [selected, setSelected] = useState<CaseStudy | null>(null);
+  const { openScopeModal } = useScopeModal();
 
   useEffect(() => {
     if (!selected) return;
@@ -32,17 +35,17 @@ export function CaseStudiesSection() {
       : CASE_STUDIES.filter((item) => item.category === category);
 
   return (
-    <section id="systems" className="border-b border-stone-200 bg-[#f7f6f2] py-16 sm:py-20">
+    <section id="systems" className="border-b border-stone-200 bg-white py-14 sm:py-18">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-800">
-              Selected Systems
+              Selected Systems &amp; Interactive MVPs
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0b0f18] sm:text-3xl">
-              Built for Outcomes Clients{" "}
-              <span className="font-editorial font-normal italic text-blue-800">Actually</span>{" "}
-              Need
+              Try Each System{" "}
+              <span className="font-editorial font-normal italic text-blue-800">Live</span> Before
+              We Talk
             </h2>
           </div>
 
@@ -64,11 +67,11 @@ export function CaseStudiesSection() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div className="mt-9 grid gap-6 lg:grid-cols-2">
           {visible.map((project) => (
             <article
               key={project.id}
-              className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-6 shadow-2xs transition hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#fcfcfd] p-6 shadow-2xs transition hover:-translate-y-0.5 hover:border-stone-300 hover:bg-white hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -85,13 +88,11 @@ export function CaseStudiesSection() {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">{project.subtitle}</p>
 
-                {/* Bespoke mini UI preview per product */}
                 <div className="mt-5">
                   <CaseStudyPreview id={project.id} />
                 </div>
 
-                {/* Single crisp outcome focus */}
-                <div className="mt-5 rounded-xl border border-stone-200/80 bg-[#f7f6f2]/60 px-4 py-3">
+                <div className="mt-4 rounded-xl border border-stone-200/80 bg-[#f7f6f2]/65 px-4 py-3">
                   <div className="text-sm font-extrabold text-[#0b0f18]">
                     {project.focusMetric}
                   </div>
@@ -100,22 +101,20 @@ export function CaseStudiesSection() {
               </div>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.slice(0, 3).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-stone-200 bg-[#f7f6f2] px-2 py-0.5 font-mono text-[11px] text-stone-700"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <Link
+                  href={`/work/${project.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0f18] px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-800"
+                >
+                  <Play className="h-3 w-3 fill-current" />
+                  Launch Live MVP
+                </Link>
+
                 <button
                   type="button"
                   onClick={() => setSelected(project)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0b0f18] hover:text-blue-800"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-stone-700 hover:text-blue-800"
                 >
-                  Inspect Architecture
+                  Technical Spec
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -124,7 +123,7 @@ export function CaseStudiesSection() {
         </div>
       </div>
 
-      {/* Layer 2 Technical Architecture Modal */}
+      {/* Quick Technical Spec Modal */}
       {selected && (
         <div
           role="dialog"
@@ -183,7 +182,7 @@ export function CaseStudiesSection() {
 
             <div className="mt-6">
               <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-800">
-                Technical Architecture (Engineering Breakdown)
+                Technical Architecture
               </h4>
               <ul className="mt-3 space-y-2 text-sm text-stone-700">
                 {selected.architecture.map((line) => (
@@ -209,25 +208,25 @@ export function CaseStudiesSection() {
               </ul>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-stone-200 pt-4">
-              <div className="flex flex-wrap gap-1.5">
-                {selected.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-stone-200 bg-[#f7f6f2] px-2.5 py-1 font-mono text-xs text-stone-700"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <a
-                href="#scope"
-                onClick={() => setSelected(null)}
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-4">
+              <Link
+                href={`/work/${selected.id}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-[#0b0f18] hover:border-blue-500"
+              >
+                <Play className="h-3 w-3 fill-blue-800 text-blue-800" />
+                Open Interactive MVP
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelected(null);
+                  openScopeModal();
+                }}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0f18] px-5 py-2 text-xs font-semibold text-white hover:bg-blue-800"
               >
                 Build Something Similar
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              </button>
             </div>
           </div>
         </div>
