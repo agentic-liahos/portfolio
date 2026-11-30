@@ -2,6 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
 }
 
@@ -10,7 +11,11 @@ html {
 }
 
 body {
-  background-color: #fcfcfd;
-  color: #090d16;
+  background-color: #f7f6f2;
+  color: #0b0f18;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
 }

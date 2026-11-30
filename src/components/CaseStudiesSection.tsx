@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle2, X } from "lucide-react";
+import { CaseStudyPreview } from "@/components/CaseStudyPreview";
 import { CASE_STUDIES, CaseStudy, ProjectCategory } from "@/data/portfolio";
 
 const CATEGORIES: ProjectCategory[] = [
   "All",
   "AI Agents & Audits",
-  "AI Apps",
-  "Forecasting & ML",
+  "AI Products",
+  "Predictive AI",
 ];
 
 export function CaseStudiesSection() {
@@ -31,15 +32,17 @@ export function CaseStudiesSection() {
       : CASE_STUDIES.filter((item) => item.category === category);
 
   return (
-    <section id="systems" className="border-b border-slate-200 bg-white py-16 sm:py-20">
+    <section id="systems" className="border-b border-stone-200 bg-[#f7f6f2] py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-700">
-              Selected Builds
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-800">
+              Selected Systems
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#090d16] sm:text-3xl">
-              Shipped AI Systems &amp; Case Studies
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0b0f18] sm:text-3xl">
+              Built for Outcomes Clients{" "}
+              <span className="font-editorial font-normal italic text-blue-800">Actually</span>{" "}
+              Need
             </h2>
           </div>
 
@@ -49,10 +52,10 @@ export function CaseStudiesSection() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                   category === cat
-                    ? "bg-[#090d16] text-white"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#090d16]"
+                    ? "bg-[#0b0f18] text-white"
+                    : "border border-stone-300 bg-white text-stone-600 hover:border-stone-400 hover:text-[#0b0f18]"
                 }`}
               >
                 {cat}
@@ -65,64 +68,43 @@ export function CaseStudiesSection() {
           {visible.map((project) => (
             <article
               key={project.id}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-[#fcfcfd] transition hover:border-blue-400 hover:bg-white"
+              className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-6 shadow-2xs transition hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md"
             >
               <div>
-                {/* Consistent unified 4-node schematic header on ALL cards */}
-                <div className="border-b border-slate-200 bg-white p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700">
-                      {project.tag}
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-400">{project.role}</span>
-                  </div>
-
-                  <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    {project.schematicSteps.map((step) => (
-                      <div
-                        key={step.code}
-                        className="rounded-lg border border-slate-200/90 bg-slate-50/70 p-2.5"
-                      >
-                        <div className="font-mono text-[10px] font-bold text-blue-700">
-                          {step.code}
-                        </div>
-                        <div className="mt-0.5 text-xs font-bold text-[#090d16]">{step.title}</div>
-                        <div className="mt-0.5 text-[11px] leading-snug text-slate-500">
-                          {step.detail}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-800">
+                    {project.tag}
+                  </span>
+                  <span className="rounded-full bg-[#f7f6f2] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-stone-600">
+                    {project.category}
+                  </span>
                 </div>
 
-                <div className="p-6">
-                  <h3 className="text-xl font-bold tracking-tight text-[#090d16]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-blue-700">
-                    Solves: {project.clientProblem}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {project.summary}
-                  </p>
+                <h3 className="mt-3 text-xl font-bold tracking-tight text-[#0b0f18]">
+                  {project.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone-600">{project.subtitle}</p>
 
-                  <div className="mt-4 space-y-1.5 border-t border-slate-200/70 pt-4">
-                    {project.verifiedImpact.map((out) => (
-                      <div key={out} className="flex items-start gap-2 text-xs text-slate-700">
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                        <span>{out}</span>
-                      </div>
-                    ))}
+                {/* Bespoke mini UI preview per product */}
+                <div className="mt-5">
+                  <CaseStudyPreview id={project.id} />
+                </div>
+
+                {/* Single crisp outcome focus */}
+                <div className="mt-5 rounded-xl border border-stone-200/80 bg-[#f7f6f2]/60 px-4 py-3">
+                  <div className="text-sm font-extrabold text-[#0b0f18]">
+                    {project.focusMetric}
                   </div>
+                  <div className="mt-0.5 text-xs text-stone-600">{project.focusLabel}</div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 px-6 py-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
                 <div className="flex flex-wrap gap-1.5">
-                  {project.stack.slice(0, 4).map((tech) => (
+                  {project.stack.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] text-slate-600"
+                      className="rounded-md border border-stone-200 bg-[#f7f6f2] px-2 py-0.5 font-mono text-[11px] text-stone-700"
                     >
                       {tech}
                     </span>
@@ -131,7 +113,7 @@ export function CaseStudiesSection() {
                 <button
                   type="button"
                   onClick={() => setSelected(project)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#090d16] hover:text-blue-700"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0b0f18] hover:text-blue-800"
                 >
                   Inspect Architecture
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -142,39 +124,39 @@ export function CaseStudiesSection() {
         </div>
       </div>
 
-      {/* Case Study Architecture Modal */}
+      {/* Layer 2 Technical Architecture Modal */}
       {selected && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-study-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#090d16]/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b0f18]/65 p-4 backdrop-blur-xs"
           onClick={() => setSelected(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8"
+            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-stone-200 pb-4">
               <div>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700">
-                  {selected.tag} • {selected.role}
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-800">
+                  {selected.tag} • {selected.name}
                 </span>
                 <h3
                   id="case-study-modal-title"
-                  className="mt-1 text-2xl font-bold tracking-tight text-[#090d16]"
+                  className="mt-1 text-2xl font-bold tracking-tight text-[#0b0f18]"
                 >
                   {selected.title}
                 </h3>
-                <p className="mt-0.5 text-xs font-medium text-slate-500">
-                  Target Problem: {selected.clientProblem}
+                <p className="mt-1 text-xs leading-relaxed text-stone-600">
+                  {selected.subtitle}
                 </p>
               </div>
               <button
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setSelected(null)}
-                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+                className="rounded-lg border border-stone-200 p-2 text-stone-600 hover:bg-stone-50"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -186,27 +168,27 @@ export function CaseStudiesSection() {
                 alt={selected.imageAlt ?? selected.title}
                 width={1376}
                 height={768}
-                className="mt-5 w-full rounded-xl border border-slate-200"
+                className="mt-5 w-full rounded-xl border border-stone-200"
               />
             )}
 
-            <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+            <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
               <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-950">
                 Why Prompt-Only AI Fails Here
               </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-800">
-                {selected.whyNaiveLlmFails}
+              <p className="mt-1.5 text-sm leading-relaxed text-stone-800">
+                {selected.whyPromptOnlyFails}
               </p>
             </div>
 
             <div className="mt-6">
-              <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-800">
-                Technical Architecture (Layer 2 Breakdown)
+              <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-800">
+                Technical Architecture (Engineering Breakdown)
               </h4>
-              <ul className="mt-3 space-y-2 text-sm text-slate-700">
+              <ul className="mt-3 space-y-2 text-sm text-stone-700">
                 {selected.architecture.map((line) => (
                   <li key={line} className="flex items-start gap-2.5">
-                    <ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-blue-600" />
+                    <ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-blue-700" />
                     <span>{line}</span>
                   </li>
                 ))}
@@ -214,10 +196,10 @@ export function CaseStudiesSection() {
             </div>
 
             <div className="mt-6">
-              <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-800">
+              <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-800">
                 Verified Outcomes
               </h4>
-              <ul className="mt-3 space-y-2 text-sm text-slate-700">
+              <ul className="mt-3 space-y-2 text-sm text-stone-700">
                 {selected.verifiedImpact.map((line) => (
                   <li key={line} className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
@@ -227,12 +209,12 @@ export function CaseStudiesSection() {
               </ul>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-4">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-stone-200 pt-4">
               <div className="flex flex-wrap gap-1.5">
                 {selected.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-slate-700"
+                    className="rounded-md border border-stone-200 bg-[#f7f6f2] px-2.5 py-1 font-mono text-xs text-stone-700"
                   >
                     {tech}
                   </span>
@@ -241,7 +223,7 @@ export function CaseStudiesSection() {
               <a
                 href="#scope"
                 onClick={() => setSelected(null)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#090d16] px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0f18] px-5 py-2 text-xs font-semibold text-white hover:bg-blue-800"
               >
                 Build Something Similar
                 <ArrowUpRight className="h-3.5 w-3.5" />

@@ -43,7 +43,7 @@ export function PolicyGateLab() {
   };
 
   return (
-    <section id="workbench" className="border-b border-slate-800 bg-[#090d16] py-16 text-white sm:py-20">
+    <section id="workbench" className="border-b border-stone-800 bg-[#0b0f18] py-16 text-white sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

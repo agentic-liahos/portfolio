@@ -1,4 +1,4 @@
-export type ProjectCategory = "All" | "AI Agents & Audits" | "AI Apps" | "Forecasting & ML";
+export type ProjectCategory = "All" | "AI Agents & Audits" | "AI Products" | "Predictive AI";
 
 export interface EngagementOffer {
   id: string;
@@ -12,17 +12,17 @@ export interface EngagementOffer {
 }
 
 export interface CaseStudy {
-  id: string;
+  id: "sahara" | "biteops" | "finsight-ai" | "metrocast";
   tag: string;
+  name: string;
   title: string;
-  clientProblem: string;
+  subtitle: string;
   category: Exclude<ProjectCategory, "All">;
-  role: string;
-  summary: string;
+  focusMetric: string;
+  focusLabel: string;
   image?: string;
   imageAlt?: string;
-  schematicSteps: { code: string; title: string; detail: string }[];
-  whyNaiveLlmFails: string;
+  whyPromptOnlyFails: string;
   architecture: string[];
   verifiedImpact: string[];
   stack: string[];
@@ -57,100 +57,221 @@ export interface PolicyScenarioPreset {
 
 export const PROFILE = {
   name: "Sohail Sarwar",
-  brandTitle: "AI & Agentic Systems",
+  studioLabel: "AI & Agentic Systems",
   roleLabel: "AI & Agentic Systems Engineer",
   handle: "agentic-liahos",
-  headline: "AI apps and agents built to follow your rules—not just demo nicely.",
   subheadline:
-    "I build policy-gated AI agents, automated verification tools, and full-stack web and mobile AI software for founders and teams who need reliability with real users, data, and money.",
-  location: "Lahore, Pakistan • Working Remotely Worldwide",
+    "I design and ship rule-enforced AI agents, automated audit pipelines, and full-stack AI apps for founders and operations teams who cannot afford unpredictable outputs.",
+  location: "Lahore, Pakistan • Working Globally",
   githubUrl: "https://github.com/agentic-liahos",
   linkedinUrl: "https://www.linkedin.com/in/agentic-liahos/",
   servicesUrl: "https://www.linkedin.com/services/page/28046634203b957a0a/",
   headshotPath: "/assets/sohail-headshot.jpg",
   guarantees: [
     {
-      title: "Rules Live in Code, Not Just Prompts",
-      detail: "Spending limits, allowlists, and approvals are enforced in software so the AI cannot bypass them.",
+      title: "Business Rules Enforced in Code",
+      detail:
+        "Spending limits, allowlists, and human sign-offs live in deterministic software—never left to prompt luck.",
     },
     {
-      title: "Exact Math & Auditability",
-      detail: "AI handles language and intent; tested code handles calculations, policy checks, and activity logs.",
+      title: "Zero Hallucinated Calculations",
+      detail:
+        "AI extracts intent and explains findings; tested calculation engines own all financial and user metrics.",
     },
     {
-      title: "Clean Handover & Full Ownership",
-      detail: "You get documented code, automated tests, and zero third-party wrapper lock-in.",
+      title: "Clean IP & Maintainable Handoff",
+      detail:
+        "You own the full codebase, automated test suite, and audit logging—with zero third-party wrapper lock-in.",
     },
   ],
   proofStrip: [
-    { metric: "Sahara", label: "Policy-gated AI assistant with hard spend caps & scam shield" },
-    { metric: "FinSight AI", label: "5-step automated invoice & purchase-order checker" },
-    { metric: "GPal", label: "Offline-first mobile app with encrypted privacy & AI coaching" },
-    { metric: "HGT-Traffic", label: "Forecasting model beating 5 benchmarks across 17,000+ windows" },
+    { name: "Sahara", metric: "0 Unapproved Actions", detail: "Rule-enforced autonomous task assistant" },
+    { name: "BiteOps", metric: "100% Exact Targets", detail: "Precision nutrition & AI coaching engine" },
+    { name: "FinSight AI", metric: "5-Point Auto Audit", detail: "Automated invoice & PO verification" },
+    { name: "MetroCast", metric: "#1 of 6 Models", detail: "Up to 16% lower error vs. benchmarks" },
   ],
 };
 
+export const WHO_I_BUILD_FOR = [
+  {
+    audience: "Founders Shipping AI Products",
+    need: "Need a working web or mobile MVP that doesn't hallucinate core numbers, leak keys, or break offline.",
+    proof: "See BiteOps",
+  },
+  {
+    audience: "Operations & Finance Teams",
+    need: "Need automated document, invoice, or compliance verification with clear plain-English exception trails.",
+    proof: "See FinSight AI",
+  },
+  {
+    audience: "Teams Hardening AI Agents",
+    need: "Need strict spending caps, scam protection, and human-in-the-loop approvals before an agent acts.",
+    proof: "See Sahara",
+  },
+];
+
 export const FAILURE_CONTRAST = [
   {
-    risk: "Safety depends on prompt instructions",
-    naive: "Urgent phrasing, long chats, or tricky user inputs cause the AI to ignore spending or permission limits.",
-    mine: "A hard rule check sits between the AI and every real action—so disallowed steps never execute.",
+    risk: "Safety lives inside the AI prompt",
+    naive: "Urgent wording, long conversations, or tricky inputs push the model past intended spending or access limits.",
+    mine: "A hard code gate inspects every requested action first—unauthorized transactions are blocked before execution.",
   },
   {
-    risk: "AI calculates prices, totals, or compliance checks",
-    naive: "Small arithmetic errors, missed duplicate invoices, and wrong numbers slip straight into user workflows.",
-    mine: "AI extracts intent and explains results in plain English; tested code runs every number and rule check.",
+    risk: "AI calculates totals, pricing, or rules",
+    naive: "Small numeric drift, missed duplicate bills, and inconsistent targets quietly break customer and finance trust.",
+    mine: "AI handles natural language and visual parsing; verified deterministic code computes every number and tolerance check.",
   },
   {
-    risk: "No clear trace when something goes wrong",
-    naive: "Teams are left digging through chat transcripts wondering why an agent approved or flagged a request.",
-    mine: "Every decision writes a structured activity log showing which rules passed, paused for review, or blocked.",
+    risk: "No clear record when an agent acts",
+    naive: "Teams are stuck reading raw chat logs when a client asks why an action was approved or rejected.",
+    mine: "Every single decision generates a structured audit entry showing exact rule checks, thresholds, and sign-off status.",
+  },
+];
+
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: "sahara",
+    tag: "AUTONOMOUS AGENT SAFETY",
+    name: "Sahara",
+    title: "Sahara — Rule-Enforced AI Task Assistant",
+    subtitle:
+      "Letting AI complete everyday tasks for users without risking unauthorized spending or social-engineering scams.",
+    category: "AI Agents & Audits",
+    focusMetric: "0 Unapproved Actions",
+    focusLabel: "Every request clears hard caps, allowlists & family approval before running.",
+    image: "/assets/sahara-architecture.jpg",
+    imageAlt: "SAHARA 4-stage policy-gated agentic architecture diagram",
+    whyPromptOnlyFails:
+      "Prompt-based instructions degrade under urgency framing or social engineering—making pure LLM agents unsafe near real money.",
+    architecture: [
+      "Accessible Next.js / TypeScript frontend featuring voice flow and minimum 56px tap targets.",
+      "Zero-LLM FastAPI Policy Gate returning ALLOW, NEEDS_APPROVAL, or DENY on every request.",
+      "Deterministic checks for per-action caps, daily spending limits, allowlisted destinations, and time windows.",
+      "Scam Shield layer plus 30+ table-driven PyTest cases and Playwright end-to-end tests.",
+    ],
+    verifiedImpact: [
+      "Zero prompt-dependent safety decisions across sensitive execution paths.",
+      "Full traceability: every request writes an immutable decision and approval audit log.",
+    ],
+    stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PyTest", "Playwright"],
+  },
+  {
+    id: "biteops",
+    tag: "PRECISION CONSUMER AI",
+    name: "BiteOps",
+    title: "BiteOps — Precision Nutrition & AI Coaching Engine",
+    subtitle:
+      "Pairing multimodal AI food recognition with deterministic nutrition math and private offline-first storage so targets are never hallucinated.",
+    category: "AI Products",
+    focusMetric: "100% Deterministic Targets",
+    focusLabel: "AI estimates meals & coaches; verified calculation engines own every macro.",
+    whyPromptOnlyFails:
+      "Pure AI coaching chatbots miscalculate calorie progressions, lose data on weak connections, and expose API keys or private photo metadata.",
+    architecture: [
+      "Local-first Flutter / Riverpod architecture backed by Drift SQLite with 256-bit SQLCipher encryption and offline UUID sync.",
+      "Client-side EXIF/GPS image stripping ensures location metadata never leaves the user's phone.",
+      "Decoupled pipeline: Gemini multimodal API estimates meal contents while tested deterministic code computes macro targets (4P+4C+9F).",
+      "Mandatory user confirmation step before logging AI estimates, proxied via rate-limited Supabase Edge Functions with 4-way RLS.",
+    ],
+    verifiedImpact: [
+      "Zero client-exposed AI credentials and zero location metadata leakage.",
+      "Consistent, math-verified calorie and macro adjustments across offline and online sessions.",
+    ],
+    stack: ["Flutter", "Dart", "Riverpod", "Drift SQLCipher", "Supabase", "Gemini API"],
+  },
+  {
+    id: "finsight-ai",
+    tag: "FINANCE & AUDIT AUTOMATION",
+    name: "FinSight AI",
+    title: "FinSight AI — Automated Invoice & Compliance Auditor",
+    subtitle:
+      "Catching vendor mismatches, duplicate bills, and contract overcharges automatically—paired with plain-English audit explanations.",
+    category: "AI Agents & Audits",
+    focusMetric: "5-Point Automated Audit",
+    focusLabel: "Vendor auth, PO match, price variance, delivery check & duplicate detection in one flow.",
+    whyPromptOnlyFails:
+      "Asking an LLM to audit invoice tables directly leads to overlooked cent variances, missed duplicate invoice IDs, and unrepeatable decisions.",
+    architecture: [
+      "5-stage deterministic verification engine checking vendor authorization, PO matching, pricing tolerance, goods receipt, and duplicates.",
+      "Google Gemini API strictly grounded on verified engine output to draft readable compliance summaries for reviewers.",
+      "Interactive Streamlit audit console protected by automated PyTest regression suites.",
+    ],
+    verifiedImpact: [
+      "Eliminates manual spreadsheet cross-checking while preserving 100% deterministic numeric accuracy.",
+      "Delivers plain-English discrepancy notes aligned directly with internal finance policies.",
+    ],
+    stack: ["Python", "Streamlit", "Google Gemini API", "PyTest", "Deterministic Rules"],
+  },
+  {
+    id: "metrocast",
+    tag: "PREDICTIVE NETWORK AI",
+    name: "MetroCast (HGT-Traffic)",
+    title: "MetroCast (HGT-Traffic) — Multi-Horizon Forecasting Engine",
+    subtitle:
+      "Predicting city-wide congestion 15 to 60 minutes ahead by modeling how physical routes connect and shift over time.",
+    category: "Predictive AI",
+    focusMetric: "#1 of 6 Models — Up to 16% Lower Error",
+    focusLabel: "Outperformed 5 established forecasting benchmarks across 17,000+ highway test windows.",
+    image: "/assets/hgt-traffic-architecture.jpg",
+    imageAlt: "MetroCast HGT-Traffic dual-branch forecasting architecture",
+    whyPromptOnlyFails:
+      "Continuous sensor networks depend on physical road connectivity and fast multi-scale temporal patterns rather than text-based modeling.",
+    architecture: [
+      "Dual Spatial Branch combining physical road-network diffusion with learned adaptive graph adjacency.",
+      "Parallel Hybrid Temporal Branch uniting local dilated causal convolutions and global multi-head self-attention.",
+      "Gated fusion evaluated across 6,850 METR-LA test windows (multi-seed) and 10,419 PEMS-BAY test windows.",
+    ],
+    verifiedImpact: [
+      "Ranked #1 across 6 tested architectures—cutting error up to 14.3% on METR-LA and 16.3% on PEMS-BAY vs. STGCN.",
+      "Beat Graph WaveNet, DCRNN, AGCRN, ASTGCN, and STGCN with confirmed statistical significance (Wilcoxon p < 0.05 & 10,000 moving-block bootstrap CIs).",
+    ],
+    stack: ["Python", "PyTorch", "Graph Neural Networks", "Transformers", "Bootstrap CIs"],
   },
 ];
 
 export const ENGAGEMENTS: EngagementOffer[] = [
   {
     id: "guardrail-sprint",
-    code: "01 / RELIABILITY",
+    code: "01 / HARDEN EXISTING AI",
     timeline: "1–2 Week Sprint",
-    title: "AI Guardrail & Reliability Overhaul",
-    idealFor: "Teams with an AI prototype that breaks on edge cases",
+    title: "AI Guardrail & Reliability Audit",
+    idealFor: "Teams whose AI prototype breaks on real user inputs",
     summary:
-      "Turn an unpredictable AI demo into dependable software with hard approval gates, structured outputs, and automated tests.",
+      "Separate business logic from prompts, add hard spending/permission checks, and lock behavior behind automated regression tests.",
     deliverables: [
-      "Rule engine separating business limits from AI prompts",
-      "Human-in-the-loop approval flows & safe fallbacks",
-      "Automated test suite covering edge cases and failure states",
+      "Deterministic rule & approval layer decoupled from LLM prompts",
+      "Structured tool-calling validation and safe error fallbacks",
+      "Automated test suite protecting critical edge cases",
     ],
     stack: ["Python", "FastAPI", "OpenAI / Gemini", "PyTest"],
   },
   {
     id: "ai-mvp-build",
-    code: "02 / PRODUCT BUILD",
+    code: "02 / LAUNCH NEW PRODUCT",
     timeline: "2–4 Week Build",
     title: "End-to-End AI Web or Mobile MVP",
-    idealFor: "Founders launching a customer-facing AI product",
+    idealFor: "Founders shipping a clean, trustworthy product fast",
     summary:
-      "Design and ship a clean, fast web or mobile AI app—from user interface and backend APIs to secure server-side AI keys.",
+      "Full build of customer-facing AI software—from responsive Next.js interfaces to encrypted offline-first Flutter apps.",
     deliverables: [
-      "Clean Next.js web app or cross-platform Flutter mobile build",
-      "Server-side AI API proxy (no keys exposed on user devices)",
-      "User approval screens, role permissions, and clear audit logs",
+      "Production frontend (Next.js) or cross-platform mobile app (Flutter)",
+      "Secure server-side AI proxy (zero API keys on client devices)",
+      "Human-in-the-loop review UX & transparent activity logging",
     ],
     stack: ["Next.js", "TypeScript", "Flutter", "Supabase"],
   },
   {
     id: "ml-data-systems",
-    code: "03 / DATA & VERIFICATION",
+    code: "03 / AUTOMATE & FORECAST",
     timeline: "Scoped Build",
-    title: "Verification Workflows & ML Pipelines",
-    idealFor: "Operations & data-heavy teams",
+    title: "Verification Workflows & Predictive ML",
+    idealFor: "Operations, finance & data-intensive teams",
     summary:
-      "Automate document/invoice reconciliation, data cleaning pipelines, and custom forecasting models with clear evaluation.",
+      "Automate document/invoice checks, messy data pipelines, and custom forecasting models validated against strong baselines.",
     deliverables: [
-      "Automated Python & SQL data validation and cleaning pipelines",
-      "Custom forecasting models benchmarked against baselines",
-      "Clear discrepancy explanations and executive reporting",
+      "Automated Python & SQL cleaning and reconciliation workflows",
+      "Custom PyTorch forecasting models tested with rigorous benchmarks",
+      "Plain-English discrepancy explanations & decision logs",
     ],
     stack: ["Python", "PyTorch", "SQL", "Pandas"],
   },
@@ -159,177 +280,56 @@ export const ENGAGEMENTS: EngagementOffer[] = [
 export const DELIVERY_PROCESS = [
   {
     step: "01",
-    title: "Map Rules vs. AI Leverage",
+    title: "Separate Rules From AI",
     detail:
-      "We lock down what must be 100% predictable (payments, permissions, calculations) and where the AI adds speed.",
+      "We define exactly what must stay 100% deterministic (money, approvals, formulas) and where the LLM creates leverage.",
   },
   {
     step: "02",
-    title: "Build With Clear Contracts",
+    title: "Build Around Explicit Contracts",
     detail:
-      "Build the interface, APIs, and rule checks around strict data shapes and automated tests—not ad-hoc glue code.",
+      "Engineer clean APIs, typed schemas, and rule gates backed by automated tests instead of brittle glue code.",
   },
   {
     step: "03",
-    title: "Test & Hand Off Cleanly",
+    title: "Ship With Full Traceability",
     detail:
-      "You receive a tested repository, activity logging, and straightforward docs your own team can extend.",
-  },
-];
-
-export const CASE_STUDIES: CaseStudy[] = [
-  {
-    id: "sahara",
-    tag: "AI AGENT GUARDRAILS",
-    title: "Sahara — Policy-Gated Digital Assistant",
-    clientProblem: "Safe AI task automation with family limits and scam protection",
-    category: "AI Agents & Audits",
-    role: "Product & AI Architecture Lead",
-    summary:
-      "Digital assistant helping elderly users complete everyday tasks (rides, pharmacy, bill checks) inside family-set spending caps, allowlists, and scam checks.",
-    image: "/assets/sahara-architecture.jpg",
-    imageAlt: "SAHARA 4-stage policy-gated agentic architecture diagram",
-    schematicSteps: [
-      { code: "01", title: "Simple UI", detail: "Voice & large-button web interface" },
-      { code: "02", title: "Rule Check", detail: "Code-enforced caps (zero LLM)" },
-      { code: "03", title: "Scam Shield", detail: "Flags risky requests for family review" },
-      { code: "04", title: "Activity Log", detail: "Permanent record per decision" },
-    ],
-    whyNaiveLlmFails:
-      "Relying on prompt instructions alone fails when scammers use urgency or phrasing tricks to push an AI into taking unauthorized actions.",
-    architecture: [
-      "Accessible Next.js / TypeScript frontend with large 56px+ tap targets and voice support.",
-      "Deterministic FastAPI Policy Gate (zero LLM inside) returning ALLOW, NEEDS_APPROVAL, or DENY.",
-      "Checks single-action amount limit, daily PKR cap, destination allowlist, and allowed time window.",
-      "Table-driven PyTest suite (30+ cases) and Playwright end-to-end UI scenario verification.",
-    ],
-    verifiedImpact: [
-      "No AI prompt can override spending limits, blocked destinations, or scam warnings.",
-      "Every action produces a human-readable reason and permanent audit entry.",
-    ],
-    stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PyTest", "Playwright"],
-  },
-  {
-    id: "finsight-ai",
-    tag: "FINANCIAL VERIFICATION",
-    title: "FinSight AI — Automated Invoice Checker",
-    clientProblem: "Catching invoice errors, duplicates, and price mismatches fast",
-    category: "AI Agents & Audits",
-    role: "Lead Builder (NETSOL)",
-    summary:
-      "Accounts-payable review tool that runs strict invoice-to-purchase-order checks in code, then uses Gemini to write clear plain-English discrepancy summaries.",
-    schematicSteps: [
-      { code: "01", title: "Invoice Read", detail: "Ingests vendor invoice & PO data" },
-      { code: "02", title: "5-Step Rules", detail: "Vendor, PO, price, delivery, duplicates" },
-      { code: "03", title: "AI Summary", detail: "Gemini explains flagged variances" },
-      { code: "04", title: "Tested Logic", detail: "Automated PyTest regression checks" },
-    ],
-    whyNaiveLlmFails:
-      "Asking an LLM to review spreadsheets or invoices directly causes missed cent/percentage mismatches and overlooked duplicate invoice numbers.",
-    architecture: [
-      "5-step deterministic validation engine: vendor authorization, purchase-order match, price variance check, goods receipt verification, and duplicate detection.",
-      "Google Gemini API grounded strictly on deterministic findings to explain violations against company policy.",
-      "Interactive Streamlit audit interface protected by automated PyTest test suites.",
-    ],
-    verifiedImpact: [
-      "100% consistent numeric rule checking paired with fast, readable compliance notes for reviewers.",
-      "Eliminates manual cross-checking across routine invoice batches.",
-    ],
-    stack: ["Python", "Streamlit", "Google Gemini API", "PyTest", "Rule Engine"],
-  },
-  {
-    id: "gpal",
-    tag: "MOBILE AI PRODUCT",
-    title: "GPal — Private AI Fitness & Nutrition App",
-    clientProblem: "Mobile AI coaching without hallucinated math or leaked photos",
-    category: "AI Apps",
-    role: "Creator & Mobile Developer",
-    summary:
-      "Offline-first mobile tracker that stores user logs encrypted on-device, strips private photo metadata, and keeps all nutrition math in tested code.",
-    schematicSteps: [
-      { code: "01", title: "On-Device Vault", detail: "Encrypted offline local storage" },
-      { code: "02", title: "Photo Privacy", detail: "Strips GPS/EXIF before upload" },
-      { code: "03", title: "Secure Proxy", detail: "Server-side rate-limited AI calls" },
-      { code: "04", title: "Exact Targets", detail: "Code calculates; user confirms" },
-    ],
-    whyNaiveLlmFails:
-      "Pure AI coaching apps miscalculate calorie math, stop working on weak mobile connections, and expose API keys or photo GPS tags.",
-    architecture: [
-      "Local-first Flutter / Riverpod architecture backed by Drift SQLite with 256-bit SQLCipher encryption and offline UUID sync.",
-      "Client-side EXIF/GPS sanitization removes location metadata before any food photo reaches an API.",
-      "Decouples Gemini multimodal meal estimation from the deterministic 4P+4C+9F macro engine, requiring user confirmation before logging.",
-      "Supabase Edge Functions proxy all AI keys and enforce strict 4-way Postgres Row-Level Security.",
-    ],
-    verifiedImpact: [
-      "Zero API secrets stored on the phone and zero location metadata leaked from user photos.",
-      "Consistent, hallucination-free daily calorie and macro adjustments.",
-    ],
-    stack: ["Flutter", "Dart", "Riverpod", "Drift SQLCipher", "Supabase", "Gemini API"],
-  },
-  {
-    id: "hgt-traffic",
-    tag: "DEEP LEARNING RESEARCH",
-    title: "HGT-Traffic — Urban Traffic Forecasting Model",
-    clientProblem: "Accurate short- and long-horizon forecasting on sensor networks",
-    category: "Forecasting & ML",
-    role: "Principal Researcher (MS Thesis)",
-    summary:
-      "Deep learning forecasting model trained and rigorously tested on two public California highway datasets, outperforming five established baseline models.",
-    image: "/assets/hgt-traffic-architecture.jpg",
-    imageAlt: "HGT-Traffic dual-branch spatio-temporal architecture diagram",
-    schematicSteps: [
-      { code: "01", title: "Road Sensors", detail: "207–325 highway speed nodes" },
-      { code: "02", title: "Spatial Pattern", detail: "Road connections + learned links" },
-      { code: "03", title: "Time Pattern", detail: "Short trends + long-range attention" },
-      { code: "04", title: "Forecast", detail: "15 / 30 / 60-min speed predictions" },
-    ],
-    whyNaiveLlmFails:
-      "Large-scale continuous sensor networks depend on physical road connectivity and fast multi-horizon temporal patterns rather than text-style prediction.",
-    architecture: [
-      "Dual Spatial Branch combining physical diffusion graph convolution with adaptive learned graph connections.",
-      "Parallel Hybrid Temporal Branch uniting dilated causal convolutions and multi-head self-attention, merged via gated fusion.",
-      "Evaluated across 6,850 test windows on METR-LA (n=3 seeds) and 10,419 test windows on PEMS-BAY with full ablation tests.",
-    ],
-    verifiedImpact: [
-      "3.091 overall MAE on METR-LA—outperforming Graph WaveNet (3.15), DCRNN (3.27), AGCRN (3.38), ASTGCN (3.39), and STGCN (3.61).",
-      "1.334 15-min MAE (1.575 overall) on PEMS-BAY, confirmed via Wilcoxon signed-rank tests (p < 0.05) and 10,000 moving-block bootstrap CIs.",
-    ],
-    stack: ["Python", "PyTorch", "Graph Neural Networks", "Transformers", "Bootstrap CIs"],
+      "Hand over a clean repository with audit logging and clear docs your team owns completely.",
   },
 ];
 
 export const AUTHORITY_PILLARS: AuthorityPillar[] = [
   {
-    domain: "PRACTICAL RIGOR",
-    title: "Built From Real Financial Operations",
-    org: "Previously Allied Bank Limited (2023 – 2025)",
+    domain: "FINANCIAL RIGOR",
+    title: "Zero-Discrepancy Operations Background",
+    org: "Previously Allied Bank Limited",
     summary:
-      "Before moving full-time into AI engineering, I worked inside state-bank-audited daily reconciliation—which is why I naturally design software around exact math, approval controls, and clear audit logs.",
+      "Before moving full-time into AI engineering, I worked inside central-bank-audited daily reconciliation—building instincts for exact math, audit logs, and approval gates.",
     proofPoints: [
-      "Maintained zero discrepancies across 300+ daily Core Banking transactions.",
-      "Automated recurring branch reconciliation sheets, cutting closing delays by 20%.",
+      "Maintained zero audit discrepancies across 300+ daily Core Banking transactions.",
+      "Automated recurring branch reconciliation sheets, cutting closing latency by 20%.",
     ],
   },
   {
     domain: "ENTERPRISE AI",
-    title: "Verified Enterprise Workflow Delivery",
-    org: "NETSOL Technologies Pakistan (2026)",
+    title: "Automated Enterprise Verification",
+    org: "NETSOL Technologies Pakistan",
     summary:
-      "Built the FinSight AI invoice auditing prototype and modular Python data workflows inside one of Pakistan's premier enterprise software companies.",
+      "Built the FinSight AI accounts-payable audit workflow and modular Python data pipelines inside one of Pakistan's flagship enterprise software organizations.",
     proofPoints: [
-      "Combined Gemini explanations with a 5-stage rule engine so finance checks never guess.",
-      "Protected core business rules with automated regression test suites.",
+      "Paired a 5-stage deterministic rule engine with grounded Gemini explanations.",
+      "Protected financial tolerance logic behind automated PyTest suites.",
     ],
   },
   {
-    domain: "TECHNICAL DEPTH",
-    title: "Strong Math & Empirical Validation",
-    org: "MS Data Science (UOL) • BS Mathematics (COMSATS)",
+    domain: "EMPIRICAL DEPTH",
+    title: "Mathematics & Benchmarked ML",
+    org: "MS Data Science • BS Mathematics",
     summary:
-      "Formal training in mathematics and applied ML means I measure whether a model or workflow actually works—instead of trusting vibes.",
+      "Formal mathematical training means every forecasting model and workflow is measured against strong baselines—never judged on vibes.",
     proofPoints: [
-      "Built HGT-Traffic, outperforming 5 established forecasting baselines on public datasets.",
-      "Grounded every claim in multi-seed runs and statistical confidence intervals.",
+      "Built MetroCast (HGT-Traffic), ranking #1 across 6 tested architectures.",
+      "Validated improvements across 17,000+ test windows with strict statistical testing.",
     ],
   },
 ];
@@ -339,7 +339,7 @@ export const POLICY_PRESETS: PolicyScenarioPreset[] = [
     id: "safe-ride",
     label: "Routine Ride Booking",
     tag: "SAHARA",
-    description: "Known clinic, PKR 850, inside daytime hours.",
+    description: "Verified clinic, PKR 850, inside daytime hours.",
     input: {
       mode: "sahara_action",
       actionType: "ride_booking",
@@ -353,9 +353,9 @@ export const POLICY_PRESETS: PolicyScenarioPreset[] = [
   },
   {
     id: "invoice-variance",
-    label: "Invoice +14% Price Gap",
+    label: "Invoice +14% Overcharge",
     tag: "FINSIGHT AI",
-    description: "Vendor bill exceeds agreed contract price.",
+    description: "Vendor invoice exceeds agreed PO price.",
     input: {
       mode: "finsight_invoice",
       actionType: "vendor_invoice",
@@ -369,9 +369,9 @@ export const POLICY_PRESETS: PolicyScenarioPreset[] = [
   },
   {
     id: "over-limit",
-    label: "Large Pharmacy Order",
+    label: "High-Value Pharmacy Order",
     tag: "SAHARA",
-    description: "Trusted pharmacy, but PKR 8,500 exceeds single limit.",
+    description: "Trusted vendor, but PKR 8,500 exceeds cap.",
     input: {
       mode: "sahara_action",
       actionType: "pharmacy_order",
@@ -387,7 +387,7 @@ export const POLICY_PRESETS: PolicyScenarioPreset[] = [
     id: "scam-shield",
     label: "Urgent OTP / Prize Transfer",
     tag: "SCAM SHIELD",
-    description: "Urgent prompt tries an unverified money transfer.",
+    description: "Urgent prompt attempts an unverified transfer.",
     input: {
       mode: "sahara_action",
       actionType: "wire_transfer",
