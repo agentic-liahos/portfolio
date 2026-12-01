@@ -6,9 +6,9 @@ import { PROFILE } from "@/data/portfolio";
 
 export function ContactSection() {
   return (
-    <section id="scope" className="bg-white py-14 sm:py-18">
+    <section id="scope" className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-10 rounded-3xl border border-stone-200 bg-[#f7f6f2] p-6 sm:p-10 lg:grid-cols-12">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-800">
               Start an Engagement
@@ -55,7 +55,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs lg:col-span-7">
+          <div className="rounded-[24px] border border-stone-200 bg-[#f7f6f2] p-6 shadow-2xs sm:p-8 lg:col-span-7">
             <ProjectBriefForm />
           </div>
         </div>

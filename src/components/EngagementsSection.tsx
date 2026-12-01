@@ -2,12 +2,7 @@
 
 import { AlertCircle, ArrowUpRight, Check, CheckCircle2 } from "lucide-react";
 import { useScopeModal } from "@/components/ScopeModalContext";
-import {
-  DELIVERY_PROCESS,
-  ENGAGEMENTS,
-  FAILURE_CONTRAST,
-  WHO_I_BUILD_FOR,
-} from "@/data/portfolio";
+import { DELIVERY_PROCESS, ENGAGEMENTS, FAILURE_CONTRAST } from "@/data/portfolio";
 
 export function EngagementsSection() {
   const { openScopeModal } = useScopeModal();
@@ -37,21 +32,8 @@ export function EngagementsSection() {
             </button>
           </div>
 
-          {/* Who I Help compact alignment */}
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {WHO_I_BUILD_FOR.map((item) => (
-              <div
-                key={item.audience}
-                className="rounded-2xl border border-stone-200 bg-white/90 p-5"
-              >
-                <div className="text-xs font-bold text-[#0b0f18]">{item.audience}</div>
-                <p className="mt-1.5 text-xs leading-relaxed text-stone-600">{item.need}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* 3 Consulting Scopes */}
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {/* 3 Consulting Scopes (aligned footers, no redundant summary row above) */}
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {ENGAGEMENTS.map((offer) => (
               <div
                 key={offer.id}
@@ -81,8 +63,8 @@ export function EngagementsSection() {
                   </ul>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-4">
-                  <div className="flex flex-wrap gap-1">
+                <div className="mt-6 flex flex-col items-start gap-3 border-t border-stone-100 pt-4">
+                  <div className="flex flex-wrap gap-1.5">
                     {offer.stack.slice(0, 3).map((tech) => (
                       <span
                         key={tech}
@@ -106,19 +88,20 @@ export function EngagementsSection() {
         </div>
       </section>
 
-      {/* Wellfound-style Deep-Ink Contrast Band: Rule-First Architecture + 01/02/03 Delivery Track */}
+      {/* Dark Contrast Band: Delivery Process + Architecture Comparison */}
       <section className="border-b border-stone-800 bg-[#0b0f18] py-20 text-white sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-start gap-12 lg:grid-cols-12">
-            {/* Left column: Editorial pitch + failure contrast */}
             <div className="lg:col-span-6">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-300">
-                Engineering Standard
+                Execution &amp; Architecture
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
-                Built for{" "}
-                <span className="font-editorial font-normal italic text-blue-300">real rules</span>,
-                not fragile prompt demos.
+                From manual{" "}
+                <span className="font-editorial font-normal italic text-blue-300">
+                  bottleneck
+                </span>{" "}
+                to verified production.
               </h2>
 
               <div className="mt-8 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/5 p-6">
@@ -156,7 +139,6 @@ export function EngagementsSection() {
               </div>
             </div>
 
-            {/* Right column: Wellfound 01/02/03 hairline-divided delivery track */}
             <div className="divide-y divide-white/12 border-t border-white/12 lg:col-span-6 lg:border-t-0">
               {DELIVERY_PROCESS.map((phase) => (
                 <div key={phase.step} className="flex items-start gap-5 py-7 first:lg:pt-0">

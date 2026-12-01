@@ -44,7 +44,7 @@ export function CaseStudyPreview({ id }: Props) {
           </span>
         </div>
         <div className="mt-3 rounded-lg border border-slate-200 bg-white p-3.5 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#0b0f18]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#0b0f18]">
             <span>AI Meal Parse → Verified Macro Engine</span>
             <span className="font-mono text-blue-700">HITL Confirm</span>
           </div>
@@ -82,7 +82,7 @@ export function CaseStudyPreview({ id }: Props) {
           </span>
         </div>
         <div className="mt-3 rounded-lg border border-slate-200 bg-white p-3.5 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#0b0f18]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#0b0f18]">
             <span>Vendor Invoice #4092 vs. PO #811</span>
             <span className="font-mono text-rose-700">+14% Price Gap</span>
           </div>

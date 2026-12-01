@@ -69,60 +69,89 @@ export function CaseStudiesSection() {
         </div>
 
         <div className="mt-10 grid gap-7 lg:grid-cols-2">
-          {visible.map((project, idx) => (
-            <article
-              key={project.id}
-              className={`flex flex-col justify-between rounded-[28px] border border-stone-200/90 bg-[#fcfcfd] p-7 shadow-2xs transition duration-200 hover:-translate-y-1 hover:border-stone-300 hover:bg-white hover:shadow-md sm:p-8 ${
-                visible.length % 2 === 1 && idx === visible.length - 1 ? "lg:col-span-2" : ""
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-800">
-                    {project.tag}
-                  </span>
-                  <span className="rounded-full border border-stone-200/80 bg-[#f7f6f2] px-3 py-0.5 font-mono text-[10px] font-semibold text-stone-600">
-                    {project.category}
-                  </span>
-                </div>
-
-                <h3 className="mt-3 text-xl font-bold tracking-tight text-[#0b0f18]">
-                  {project.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone-600">{project.subtitle}</p>
-
-                <div className="mt-5 rounded-[20px] border border-stone-200/80 bg-[#f7f6f2] p-3">
-                  <CaseStudyPreview id={project.id} />
-                </div>
-
-                <div className="mt-4 rounded-xl border border-stone-200/80 bg-[#f7f6f2]/65 px-4 py-3">
-                  <div className="text-sm font-extrabold text-[#0b0f18]">
-                    {project.focusMetric}
+          {visible.map((project, idx) => {
+            const isFeaturedBanner = category === "All" && idx === 0 && visible.length === 5;
+            return (
+              <article
+                key={project.id}
+                className={`flex flex-col justify-between rounded-[28px] border border-stone-200/90 bg-[#fcfcfd] p-7 shadow-2xs transition duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:bg-white hover:shadow-md sm:p-8 ${
+                  isFeaturedBanner ? "lg:col-span-2 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8" : ""
+                }`}
+              >
+                <div className={isFeaturedBanner ? "lg:col-span-6" : ""}>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-800">
+                      {isFeaturedBanner ? `FEATURED FLAGSHIP • ${project.tag}` : project.tag}
+                    </span>
+                    <span className="rounded-full border border-stone-200/80 bg-[#f7f6f2] px-3 py-0.5 font-mono text-[10px] font-semibold text-stone-600">
+                      {project.category}
+                    </span>
                   </div>
-                  <div className="mt-0.5 text-xs text-stone-600">{project.focusLabel}</div>
+
+                  <h3 className="mt-3 text-xl font-bold tracking-tight text-[#0b0f18] sm:text-2xl">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-600">{project.subtitle}</p>
+
+                  {isFeaturedBanner && (
+                    <div className="mt-6 flex flex-wrap items-center gap-4">
+                      <Link
+                        href={`/work/${project.id}`}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0f18] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800"
+                      >
+                        <Play className="h-3 w-3 fill-current" />
+                        Launch Live MVP
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setSelected(project)}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-stone-700 hover:text-blue-800"
+                      >
+                        Technical Spec
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
-              </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
-                <Link
-                  href={`/work/${project.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0f18] px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-800"
-                >
-                  <Play className="h-3 w-3 fill-current" />
-                  Launch Live MVP
-                </Link>
+                <div className={isFeaturedBanner ? "mt-6 lg:col-span-6 lg:mt-0" : ""}>
+                  <div className={isFeaturedBanner ? "" : "mt-5"}>
+                    <div className="rounded-[20px] border border-stone-200/80 bg-[#f7f6f2] p-3">
+                      <CaseStudyPreview id={project.id} />
+                    </div>
+                  </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSelected(project)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-stone-700 hover:text-blue-800"
-                >
-                  Technical Spec
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </article>
-          ))}
+                  <div className="mt-4 rounded-xl border border-stone-200/80 bg-[#f7f6f2]/65 px-4 py-3">
+                    <div className="text-sm font-extrabold text-[#0b0f18]">
+                      {project.focusMetric}
+                    </div>
+                    <div className="mt-0.5 text-xs text-stone-600">{project.focusLabel}</div>
+                  </div>
+
+                  {!isFeaturedBanner && (
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
+                      <Link
+                        href={`/work/${project.id}`}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0f18] px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-800"
+                      >
+                        <Play className="h-3 w-3 fill-current" />
+                        Launch Live MVP
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelected(project)}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-stone-700 hover:text-blue-800"
+                      >
+                        Technical Spec
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 
@@ -170,7 +199,9 @@ export function CaseStudiesSection() {
                 alt={selected.imageAlt ?? selected.title}
                 width={1376}
                 height={768}
-                className="mt-5 w-full rounded-xl border border-stone-200"
+                priority
+                loading="eager"
+                className="mt-5 w-full rounded-xl border border-stone-200 bg-stone-100"
               />
             )}
 

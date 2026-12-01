@@ -29,7 +29,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -41,7 +41,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <button
             type="button"
             onClick={() => openScopeModal()}
@@ -56,14 +56,14 @@ export function Navbar() {
           type="button"
           aria-label="Toggle navigation menu"
           onClick={() => setOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white p-2 text-stone-700 md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white p-2 text-stone-700 lg:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-stone-200 bg-[#f7f6f2] px-4 py-4 md:hidden">
+        <div className="border-t border-stone-200 bg-[#f7f6f2] px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => (
               <Link

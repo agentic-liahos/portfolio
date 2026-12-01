@@ -123,9 +123,7 @@ export function ProjectBriefForm({ defaultScope, compact = false }: Props) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-semibold text-stone-700">
-            What Do You Need Built or Automated?
-          </label>
+          <label className="block text-xs font-semibold text-stone-700">Project Type</label>
           <select
             name="scope"
             value={selectedScope}

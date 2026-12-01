@@ -2,20 +2,20 @@ import { AUTHORITY_PILLARS } from "@/data/portfolio";
 
 export function TrackRecordSection() {
   return (
-    <section id="track-record" className="border-b border-stone-200 bg-white py-14 sm:py-18">
+    <section id="track-record" className="border-b border-stone-200 bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-800">
             Why Work With Me
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0b0f18] sm:text-3xl">
-            Financial Discipline +{" "}
-            <span className="font-editorial font-normal italic text-blue-800">Modern</span> AI
+            Banking Operations Rigor +{" "}
+            <span className="font-editorial font-normal italic text-blue-800">Applied</span> AI
             Engineering
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-stone-600">
-            Clients hire me when they need AI software built with the rigor of real financial and
-            engineering workflows—not fragile prompt demos.
+            2.5+ years of regulated reconciliation, AI software engineering, and peer-reviewed MS
+            forecasting research combined into practical delivery.
           </p>
         </div>
 
@@ -23,7 +23,7 @@ export function TrackRecordSection() {
           {AUTHORITY_PILLARS.map((pillar) => (
             <div
               key={pillar.title}
-              className="rounded-2xl border border-stone-200/90 bg-[#f7f6f2]/55 p-6 shadow-2xs"
+              className="rounded-[24px] border border-stone-200 bg-[#f7f6f2] p-7 shadow-2xs"
             >
               <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-800">
                 {pillar.domain}
