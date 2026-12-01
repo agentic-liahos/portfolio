@@ -36,7 +36,7 @@ export function CaseStudiesSection() {
       : CASE_STUDIES.filter((item) => item.category === category);
 
   return (
-    <section id="systems" className="border-b border-stone-200 bg-white py-14 sm:py-18">
+    <section id="systems" className="border-b border-stone-200 bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -68,11 +68,11 @@ export function CaseStudiesSection() {
           </div>
         </div>
 
-        <div className="mt-9 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid gap-7 lg:grid-cols-2">
           {visible.map((project, idx) => (
             <article
               key={project.id}
-              className={`flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#fcfcfd] p-6 shadow-2xs transition hover:-translate-y-0.5 hover:border-stone-300 hover:bg-white hover:shadow-md ${
+              className={`flex flex-col justify-between rounded-[28px] border border-stone-200/90 bg-[#fcfcfd] p-7 shadow-2xs transition duration-200 hover:-translate-y-1 hover:border-stone-300 hover:bg-white hover:shadow-md sm:p-8 ${
                 visible.length % 2 === 1 && idx === visible.length - 1 ? "lg:col-span-2" : ""
               }`}
             >
@@ -81,7 +81,7 @@ export function CaseStudiesSection() {
                   <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-800">
                     {project.tag}
                   </span>
-                  <span className="rounded-full bg-[#f7f6f2] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-stone-600">
+                  <span className="rounded-full border border-stone-200/80 bg-[#f7f6f2] px-3 py-0.5 font-mono text-[10px] font-semibold text-stone-600">
                     {project.category}
                   </span>
                 </div>
@@ -91,7 +91,7 @@ export function CaseStudiesSection() {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">{project.subtitle}</p>
 
-                <div className="mt-5">
+                <div className="mt-5 rounded-[20px] border border-stone-200/80 bg-[#f7f6f2] p-3">
                   <CaseStudyPreview id={project.id} />
                 </div>
 
