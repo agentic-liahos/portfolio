@@ -85,6 +85,12 @@ export function EngagementsSection() {
               </div>
             ))}
           </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 rounded-2xl border border-stone-200 bg-white px-6 py-4 text-xs font-semibold text-[#0b0f18]">
+            <span>✓ Work directly with me—zero agency middlemen</span>
+            <span>✓ Fixed milestone pricing agreed upfront</span>
+            <span>✓ Live Loom / SOP handover included</span>
+          </div>
         </div>
       </section>
 
