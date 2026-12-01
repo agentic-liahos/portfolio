@@ -8,7 +8,7 @@ import { PROFILE } from "@/data/portfolio";
 
 const NAV_LINKS = [
   { href: "/#systems", label: "Selected Work" },
-  { href: "/work/sahara", label: "Live MVPs" },
+  { href: "/work", label: "Interactive Demo Lab" },
   { href: "/#engagements", label: "Engagements" },
   { href: "/#track-record", label: "Background" },
 ];

@@ -24,13 +24,22 @@ export function WorkPageShell({ study, children }: Props) {
         <section className="border-b border-stone-200 bg-[#f7f6f2] py-10 sm:py-14">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <Link
-                href="/#systems"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-[#0b0f18]"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Back to Portfolio
-              </Link>
+              <div className="flex items-center gap-4">
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-[#0b0f18]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Home
+                </Link>
+                <span className="text-stone-300">•</span>
+                <Link
+                  href="/work"
+                  className="text-xs font-semibold text-blue-800 hover:underline"
+                >
+                  All 5 Demos
+                </Link>
+              </div>
 
               <div className="flex flex-wrap gap-1.5">
                 {CASE_STUDIES.map((item) => (
@@ -87,7 +96,7 @@ export function WorkPageShell({ study, children }: Props) {
               <div className="space-y-6 lg:col-span-7">
                 <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-5">
                   <h2 className="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-950">
-                    Why Prompt-Only AI Fails Here
+                    Why Plain Chatbots Fail Here
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-stone-800">
                     {study.whyPromptOnlyFails}
@@ -96,7 +105,7 @@ export function WorkPageShell({ study, children }: Props) {
 
                 <div>
                   <h2 className="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-600">
-                    How It&apos;s Engineered (Layer 2 Breakdown)
+                    How the System Works
                   </h2>
                   <ul className="mt-3 space-y-2.5 text-sm text-stone-700">
                     {study.architecture.map((line) => (
@@ -110,7 +119,7 @@ export function WorkPageShell({ study, children }: Props) {
 
                 <div>
                   <h2 className="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-600">
-                    Verified Results
+                    Real Business Outcome
                   </h2>
                   <ul className="mt-3 space-y-2 text-sm text-stone-700">
                     {study.verifiedImpact.map((line) => (

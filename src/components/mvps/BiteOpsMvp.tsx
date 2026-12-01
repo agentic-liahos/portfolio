@@ -1,268 +1,204 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Lock, ShieldCheck, Sparkles } from "lucide-react";
+import { Lock, Plus, RotateCcw, Sparkles } from "lucide-react";
 
 type GoalMode = "lean_bulk" | "maintenance" | "fat_loss";
 
-interface MealPreset {
+interface MealOption {
   id: string;
   name: string;
-  aiConfidence: string;
-  proteinG: number;
-  carbsG: number;
-  fatsG: number;
-  note: string;
+  confidence: string;
+  p: number;
+  c: number;
+  f: number;
 }
 
-const MEALS: MealPreset[] = [
-  {
-    id: "karahi",
-    name: "Chicken Karahi + 2 Whole Wheat Roti",
-    aiConfidence: "91% visual match",
-    proteinG: 48,
-    carbsG: 64,
-    fatsG: 18,
-    note: "Gemini identified chicken portion & oil sheen; EXIF/GPS stripped pre-upload.",
-  },
-  {
-    id: "rice-bowl",
-    name: "200g Grilled Chicken + Basmati Rice",
-    aiConfidence: "95% visual match",
-    proteinG: 52,
-    carbsG: 58,
-    fatsG: 8,
-    note: "Clean protein/carb split parsed from photo before deterministic tally.",
-  },
-  {
-    id: "breakfast",
-    name: "3 Eggs + Paratha + Unsweetened Chai",
-    aiConfidence: "88% visual match",
-    proteinG: 24,
-    carbsG: 38,
-    fatsG: 22,
-    note: "Adjusted oil estimate flagged for quick user confirmation.",
-  },
+const MEAL_OPTIONS: MealOption[] = [
+  { id: "eggs", name: "3 Eggs + Paratha + Tea", confidence: "89% photo match", p: 24, c: 38, f: 22 },
+  { id: "karahi", name: "Chicken Karahi + 2 Roti", confidence: "92% photo match", p: 48, c: 64, f: 18 },
+  { id: "bowl", name: "Grilled Chicken & Basmati Rice", confidence: "95% photo match", p: 52, c: 58, f: 8 },
+  { id: "shake", name: "Whey Shake + 1 Banana", confidence: "97% text parse", p: 28, c: 27, f: 2 },
 ];
 
 export function BiteOpsMvp() {
   const [weightKg, setWeightKg] = useState(74);
   const [goal, setGoal] = useState<GoalMode>("lean_bulk");
-  const [selectedMeal, setSelectedMeal] = useState<MealPreset>(MEALS[0]);
-  const [portionScale, setPortionScale] = useState(1.0);
-  const [loggedMeals, setLoggedMeals] = useState<{ name: string; kcal: number }[]>([]);
+  const [portion, setPortion] = useState(1);
+  const [log, setLog] = useState<{ name: string; p: number; c: number; f: number; kcal: number }[]>([
+    { name: "Chicken Karahi + 2 Roti (1x)", p: 48, c: 64, f: 18, kcal: 48 * 4 + 64 * 4 + 18 * 9 },
+  ]);
 
-  // Deterministic calorie & macro targets (4 kcal/g P, 4 kcal/g C, 9 kcal/g F)
-  const maintenanceKcal = Math.round(weightKg * 32);
-  const dailyTargetKcal =
-    goal === "lean_bulk"
-      ? maintenanceKcal + 250
-      : goal === "fat_loss"
-      ? maintenanceKcal - 400
-      : maintenanceKcal;
-  const targetProteinG = Math.round(weightKg * 2.0);
-  const targetFatsG = Math.round(weightKg * 0.8);
-  const targetCarbsG = Math.max(
-    50,
-    Math.round((dailyTargetKcal - (targetProteinG * 4 + targetFatsG * 9)) / 4)
+  const maint = Math.round(weightKg * 32);
+  const targetKcal = goal === "lean_bulk" ? maint + 250 : goal === "fat_loss" ? maint - 400 : maint;
+  const targetP = Math.round(weightKg * 2);
+  const targetF = Math.round(weightKg * 0.8);
+  const targetC = Math.max(50, Math.round((targetKcal - targetP * 4 - targetF * 9) / 4));
+
+  const totals = log.reduce(
+    (acc, item) => ({
+      p: acc.p + item.p,
+      c: acc.c + item.c,
+      f: acc.f + item.f,
+      kcal: acc.kcal + item.kcal,
+    }),
+    { p: 0, c: 0, f: 0, kcal: 0 }
   );
 
-  // Deterministic meal math (4P + 4C + 9F)
-  const mealP = Math.round(selectedMeal.proteinG * portionScale);
-  const mealC = Math.round(selectedMeal.carbsG * portionScale);
-  const mealF = Math.round(selectedMeal.fatsG * portionScale);
-  const mealKcal = mealP * 4 + mealC * 4 + mealF * 9;
+  const addMeal = (m: MealOption) => {
+    const p = Math.round(m.p * portion);
+    const c = Math.round(m.c * portion);
+    const f = Math.round(m.f * portion);
+    const kcal = p * 4 + c * 4 + f * 9;
+    setLog((prev) => [...prev, { name: `${m.name} (${portion}x)`, p, c, f, kcal }]);
+  };
 
-  const totalLoggedKcal = loggedMeals.reduce((acc, m) => acc + m.kcal, 0);
-  const remainingKcal = Math.max(0, dailyTargetKcal - totalLoggedKcal);
+  const remKcal = targetKcal - totals.kcal;
+  const remP = Math.max(0, targetP - totals.p);
+
+  const coachTip =
+    remKcal <= 0
+      ? "Daily calorie goal reached! Stick to water/tea tonight."
+      : remP > 30
+        ? `You still need ${remP}g protein today (${remKcal} kcal left). A lean grilled chicken bowl or protein shake fits cleanly.`
+        : `Looking balanced—${remKcal} kcal left to hit your ${goal.replace("_", " ")} target.`;
 
   return (
-    <div>
+    <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-400">
-            Interactive BiteOps Engine — AI Parsing + Exact Math
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-300">
+            Mini App • Daily Meal Diary + AI Calorie Coach
           </p>
-          <h2 className="mt-1.5 text-xl font-bold text-white sm:text-2xl">
-            Watch AI Meal Recognition Pair With Deterministic Nutrition Math
+          <h2 className="mt-1 text-xl font-bold text-white sm:text-2xl">
+            Log Meals Like the Mobile App—Watch Exact Macro Math Update Live
           </h2>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] text-emerald-300">
-          <Lock className="h-3.5 w-3.5" />
-          On-Device SQLCipher • EXIF Stripped
-        </div>
+
+        <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] text-emerald-300">
+          <Lock className="h-3.5 w-3.5" /> Offline Private Diary • Photo GPS Stripped
+        </span>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-12">
-        {/* Left: User profile & meal selection */}
-        <div className="rounded-xl border border-slate-800 bg-[#111827] p-5 sm:p-6 lg:col-span-6">
-          <h3 className="border-b border-slate-800 pb-3 text-sm font-bold text-white">
-            1. Deterministic Daily Target Setup
-          </h3>
-
-          <div className="mt-4 space-y-4">
-            <div className="grid gap-2 sm:grid-cols-3">
-              {[
-                { id: "lean_bulk", label: "Lean Bulk (+250)" },
-                { id: "maintenance", label: "Maintain" },
-                { id: "fat_loss", label: "Cut (-400)" },
-              ].map((g) => (
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Left: Tap Meals to Log */}
+        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-5 sm:p-6 lg:col-span-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <span className="text-sm font-bold text-white">1. Quick Meal Logger (AI Recognized)</span>
+            <div className="flex gap-1.5 text-[11px]">
+              {[0.5, 1, 1.5].map((s) => (
                 <button
-                  key={g.id}
+                  key={s}
                   type="button"
-                  onClick={() => setGoal(g.id as GoalMode)}
-                  className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
-                    goal === g.id
-                      ? "border-blue-500 bg-blue-500/15 text-white"
-                      : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700"
+                  onClick={() => setPortion(s)}
+                  className={`rounded-full px-2.5 py-0.5 font-mono font-bold ${
+                    portion === s ? "bg-blue-600 text-white" : "bg-slate-900 text-slate-300 border border-slate-700"
                   }`}
                 >
-                  {g.label}
+                  {s}x
                 </button>
               ))}
             </div>
+          </div>
 
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {MEAL_OPTIONS.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => addMeal(m)}
+                className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900 p-3.5 text-left transition hover:border-blue-400"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-xs font-bold text-white">{m.name}</span>
+                  <Plus className="h-4 w-4 shrink-0 text-blue-400" />
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>{m.confidence}</span>
+                  <span className="font-mono text-slate-200">
+                    {Math.round((m.p * 4 + m.c * 4 + m.f * 9) * portion)} kcal
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 border-t border-slate-800 pt-4 text-xs">
             <div>
-              <div className="flex justify-between text-xs text-slate-300">
-                <span>Bodyweight</span>
-                <span className="font-mono font-bold text-blue-400">{weightKg} kg</span>
-              </div>
+              <label className="block text-[11px] text-slate-400">Bodyweight (kg)</label>
               <input
-                type="range"
-                min={55}
-                max={105}
-                step={1}
+                type="number"
                 value={weightKg}
-                onChange={(e) => setWeightKg(Number(e.target.value))}
-                className="mt-2 w-full accent-blue-500"
+                onChange={(e) => setWeightKg(Math.max(40, Number(e.target.value) || 70))}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-white"
               />
             </div>
-
-            <div className="grid grid-cols-4 gap-2 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-center">
-              <div>
-                <div className="font-mono text-sm font-bold text-white">{dailyTargetKcal}</div>
-                <div className="text-[10px] text-slate-400">Daily kcal</div>
-              </div>
-              <div>
-                <div className="font-mono text-sm font-bold text-blue-400">{targetProteinG}g</div>
-                <div className="text-[10px] text-slate-400">Protein</div>
-              </div>
-              <div>
-                <div className="font-mono text-sm font-bold text-slate-200">{targetCarbsG}g</div>
-                <div className="text-[10px] text-slate-400">Carbs</div>
-              </div>
-              <div>
-                <div className="font-mono text-sm font-bold text-slate-200">{targetFatsG}g</div>
-                <div className="text-[10px] text-slate-400">Fats</div>
-              </div>
-            </div>
-
-            <h3 className="pt-2 text-sm font-bold text-white">2. Select AI-Scanned Meal</h3>
-            <div className="space-y-2">
-              {MEALS.map((meal) => (
-                <button
-                  key={meal.id}
-                  type="button"
-                  onClick={() => setSelectedMeal(meal)}
-                  className={`flex w-full items-center justify-between rounded-lg border p-3 text-left text-xs transition ${
-                    selectedMeal.id === meal.id
-                      ? "border-blue-500 bg-slate-900 text-white"
-                      : "border-slate-800 bg-slate-900/40 text-slate-300 hover:border-slate-700"
-                  }`}
-                >
-                  <span className="font-semibold">{meal.name}</span>
-                  <span className="font-mono text-[10px] text-blue-400">{meal.aiConfidence}</span>
-                </button>
-              ))}
+            <div>
+              <label className="block text-[11px] text-slate-400">Nutrition Goal</label>
+              <select
+                value={goal}
+                onChange={(e) => setGoal(e.target.value as GoalMode)}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-white"
+              >
+                <option value="lean_bulk">Lean Muscle (+250 kcal)</option>
+                <option value="maintenance">Maintain Weight</option>
+                <option value="fat_loss">Fat Loss (-400 kcal)</option>
+              </select>
             </div>
           </div>
         </div>
 
-        {/* Right: Human-in-the-loop verification card */}
-        <div className="flex flex-col justify-between rounded-xl border border-slate-800 bg-[#111827] p-5 sm:p-6 lg:col-span-6">
-          <div>
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center gap-2 text-sm font-bold text-white">
-                <Sparkles className="h-4 w-4 text-blue-400" />
-                <span>Mandatory Human-in-the-Loop Confirmation</span>
-              </div>
-              <span className="font-mono text-[11px] text-emerald-400">4P + 4C + 9F Engine</span>
-            </div>
-
-            <div className="mt-4 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <div className="text-xs font-bold text-white">{selectedMeal.name}</div>
-              <p className="mt-1 text-xs text-slate-400">{selectedMeal.note}</p>
-
-              <div className="mt-4">
-                <div className="flex justify-between text-xs text-slate-300">
-                  <span>Adjust Portion Multiplier (HITL Control)</span>
-                  <span className="font-mono text-blue-400">{portionScale.toFixed(1)}x</span>
-                </div>
-                <input
-                  type="range"
-                  min={0.5}
-                  max={1.5}
-                  step={0.1}
-                  value={portionScale}
-                  onChange={(e) => setPortionScale(Number(e.target.value))}
-                  className="mt-2 w-full accent-blue-500"
-                />
-              </div>
-
-              <div className="mt-4 grid grid-cols-4 gap-2 rounded-lg bg-black/40 p-3 text-center">
-                <div>
-                  <div className="font-mono text-base font-bold text-white">{mealKcal}</div>
-                  <div className="text-[10px] text-slate-400">Exact kcal</div>
-                </div>
-                <div>
-                  <div className="font-mono text-base font-bold text-blue-400">{mealP}g</div>
-                  <div className="text-[10px] text-slate-400">Protein</div>
-                </div>
-                <div>
-                  <div className="font-mono text-base font-bold text-slate-200">{mealC}g</div>
-                  <div className="text-[10px] text-slate-400">Carbs</div>
-                </div>
-                <div>
-                  <div className="font-mono text-base font-bold text-slate-200">{mealF}g</div>
-                  <div className="text-[10px] text-slate-400">Fats</div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setLoggedMeals((prev) => [
-                    ...prev,
-                    { name: `${selectedMeal.name} (${portionScale.toFixed(1)}x)`, kcal: mealKcal },
-                  ])
-                }
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-500"
-              >
-                <CheckCircle2 className="h-4 w-4" />
-                Confirm &amp; Log to Encrypted Local DB
-              </button>
-            </div>
+        {/* Right: Daily Targets, Bars & Coach */}
+        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-5 sm:p-6 lg:col-span-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <span className="text-sm font-bold text-white">2. Today&apos;s Nutrition Progress</span>
+            <button
+              type="button"
+              onClick={() => setLog([])}
+              className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white"
+            >
+              <RotateCcw className="h-3 w-3" /> Clear Day
+            </button>
           </div>
 
-          <div className="mt-5 rounded-xl border border-slate-800 bg-black/40 p-4">
-            <div className="flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-slate-200">
-                <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                Remaining Daily Budget
-              </span>
-              <span className="font-mono font-bold text-emerald-400">
-                {remainingKcal} / {dailyTargetKcal} kcal
-              </span>
-            </div>
-            {loggedMeals.length > 0 && (
-              <div className="mt-2.5 space-y-1 border-t border-slate-800 pt-2 text-[11px] text-slate-400">
-                {loggedMeals.slice(-3).map((item, idx) => (
-                  <div key={`${item.name}-${idx}`} className="flex justify-between">
-                    <span className="truncate pr-2">{item.name}</span>
-                    <span className="font-mono text-slate-300">{item.kcal} kcal</span>
-                  </div>
-                ))}
+          <div className="grid grid-cols-4 gap-2 text-center">
+            {[
+              { label: "Calories", val: totals.kcal, max: targetKcal, unit: "" },
+              { label: "Protein", val: totals.p, max: targetP, unit: "g" },
+              { label: "Carbs", val: totals.c, max: targetC, unit: "g" },
+              { label: "Fats", val: totals.f, max: targetF, unit: "g" },
+            ].map((bar) => (
+              <div key={bar.label} className="rounded-xl border border-slate-800 bg-slate-900 p-2.5">
+                <div className="text-[10px] text-slate-400">{bar.label}</div>
+                <div className="mt-1 text-sm font-extrabold text-white">
+                  {bar.val}
+                  {bar.unit}
+                </div>
+                <div className="text-[10px] text-slate-500">
+                  / {bar.max}
+                  {bar.unit}
+                </div>
               </div>
+            ))}
+          </div>
+
+          <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3.5 text-xs text-blue-100">
+            <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase text-blue-300">
+              <Sparkles className="h-3.5 w-3.5" /> AI Coach Next-Meal Suggestion
+            </div>
+            {coachTip}
+          </div>
+
+          <div className="space-y-1.5 max-h-28 overflow-y-auto text-xs">
+            {log.length === 0 ? (
+              <div className="text-slate-500">Tap any meal on the left to start logging today.</div>
+            ) : (
+              log.map((item, i) => (
+                <div key={i} className="flex justify-between rounded bg-slate-900 px-3 py-1.5 text-slate-200">
+                  <span>{item.name}</span>
+                  <span className="font-mono text-emerald-300">{item.kcal} kcal</span>
+                </div>
+              ))
             )}
           </div>
         </div>
