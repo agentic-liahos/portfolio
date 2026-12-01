@@ -128,7 +128,7 @@ export function ProjectBriefForm({ defaultScope, compact = false }: Props) {
             name="scope"
             value={selectedScope}
             onChange={(e) => setSelectedScope(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-[#0b0f18] focus:border-blue-700 focus:outline-none"
+            className="mt-1.5 h-11 w-full truncate rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-[#0b0f18] focus:border-blue-700 focus:outline-none"
           >
             {SCOPE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -141,7 +141,7 @@ export function ProjectBriefForm({ defaultScope, compact = false }: Props) {
           <label className="block text-xs font-semibold text-stone-700">Target Timeline</label>
           <select
             name="timeline"
-            className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-[#0b0f18] focus:border-blue-700 focus:outline-none"
+            className="mt-1.5 h-11 w-full truncate rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-[#0b0f18] focus:border-blue-700 focus:outline-none"
           >
             <option>Immediate (This / Next Week)</option>
             <option>Within 30 Days</option>
