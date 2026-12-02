@@ -9,6 +9,7 @@ export interface EngagementOffer {
   id: string;
   code: string;
   timeline: string;
+  priceAnchor: string;
   title: string;
   idealFor: string;
   summary: string;
@@ -63,8 +64,8 @@ export interface PolicyScenarioPreset {
 
 export const PROFILE = {
   name: "Sohail Sarwar",
-  studioLabel: "AI, Automation & Data Systems",
-  roleLabel: "AI & Automation Systems Engineer",
+  studioLabel: "Excel, Ops & AI Automation",
+  roleLabel: "Business Automation & AI Systems Engineer",
   handle: "agentic-liahos",
   subheadline:
     "I build rule-enforced AI agents, automated Excel & invoice pipelines, and full-stack web and mobile AI apps—for businesses automating manual ops and founders shipping reliable products.",
@@ -234,7 +235,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "metrocast",
     tag: "TRAFFIC & FORECASTING AI",
-    name: "MetroCast (HGT-Traffic)",
+    name: "MetroCast",
     title: "MetroCast — Highway Congestion Forecasting Engine",
     subtitle:
       "Predicts highway traffic speeds 15 to 60 minutes ahead by learning how connected road corridors push congestion downstream.",
@@ -286,6 +287,7 @@ export const ENGAGEMENTS: EngagementOffer[] = [
     id: "excel-bi-automation",
     code: "01 / SPREADSHEET & OPS",
     timeline: "3–7 Days",
+    priceAnchor: "From $50",
     title: "Excel, Power BI & Business Automation",
     idealFor: "Small businesses & ops teams tired of manual spreadsheets",
     summary:
@@ -302,6 +304,7 @@ export const ENGAGEMENTS: EngagementOffer[] = [
     id: "guardrail-sprint",
     code: "02 / AI AGENTS & WORKFLOWS",
     timeline: "1–2 Weeks",
+    priceAnchor: "From $75",
     title: "Custom AI Assistants, Bots & Workflow Agents",
     idealFor: "Teams automating customer/vendor requests safely",
     summary:
@@ -317,8 +320,9 @@ export const ENGAGEMENTS: EngagementOffer[] = [
   {
     id: "ai-mvp-build",
     code: "03 / PRODUCT MVPS",
-    timeline: "2–4 Weeks",
-    title: "End-to-End AI Web or Mobile MVP",
+    timeline: "3–7 Day Sprint",
+    priceAnchor: "From $120",
+    title: "Interactive Product MVPs",
     idealFor: "Founders launching a testable product fast",
     summary:
       "Design and ship a clean customer-facing web app (Next.js) or mobile app (Flutter) with real AI workflows and reliable calculations.",
