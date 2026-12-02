@@ -48,7 +48,15 @@ export function EngagementsSection() {
                   </div>
 
                   <h3 className="mt-3 text-lg font-bold text-[#0b0f18]">{offer.title}</h3>
-                  <p className="mt-1 text-xs font-medium text-stone-500">
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <span className="text-xl font-extrabold tracking-tight text-blue-800">
+                      {offer.priceAnchor}
+                    </span>
+                    <span className="font-mono text-[10px] font-medium text-stone-500">
+                      starting per fixed-scope milestone
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs font-medium text-stone-500">
                     Ideal for: {offer.idealFor}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-stone-600">{offer.summary}</p>
@@ -86,10 +94,10 @@ export function EngagementsSection() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 rounded-2xl border border-stone-200 bg-white px-6 py-4 text-xs font-semibold text-[#0b0f18]">
-            <span>✓ Work directly with me—zero agency middlemen</span>
-            <span>✓ Fixed milestone pricing agreed upfront</span>
-            <span>✓ Live Loom / SOP handover included</span>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-2xl border border-stone-200 bg-white px-6 py-4 text-xs font-semibold text-[#0b0f18]">
+            <span>✓ Payment: Upwork Escrow, Wise, or direct bank transfer (milestone-based)</span>
+            <span>✓ Contract: Simple scope &amp; IP-ownership agreement (100% code yours)</span>
+            <span>✓ Timezone: PKT (UTC+5), 4–6h daily overlap with UK/EU &amp; US East Coast mornings</span>
           </div>
         </div>
       </section>
