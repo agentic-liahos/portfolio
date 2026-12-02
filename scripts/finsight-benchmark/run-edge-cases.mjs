@@ -13,25 +13,49 @@ import { fileURLToPath } from "node:url";
 
 const SEED = 20261202;
 
-function evaluateFinSightRules(inv) {
+const RECENT_LEDGER = [
+  {
+    invoiceNo: "INV-8821",
+    vendor: "Apex Cloud Supply Ltd.",
+    billedTotal: 4200,
+    daysAgo: 5,
+  },
+];
+
+function evaluateFinSightRules(inv, recentLedger = RECENT_LEDGER) {
   const diffDollar = inv.billedTotal - inv.poTotal;
-  const diffPct =
-    inv.poTotal > 0 ? Number(((diffDollar / inv.poTotal) * 100).toFixed(1)) : 0;
-  const priceOk = Math.abs(diffPct) <= 2;
+  const rawDiffPct =
+    inv.poTotal > 0 ? (diffDollar / inv.poTotal) * 100 : inv.billedTotal > 0 ? 100 : 0;
+  const diffPct = Number(rawDiffPct.toFixed(1));
+  const invoiceCurrency = inv.currency ?? "USD";
+  const poCurrency = inv.poCurrency ?? "USD";
+  const currencyOk = invoiceCurrency === poCurrency;
+  const priceOk = inv.poTotal > 0 ? Math.abs(rawDiffPct) <= 2 : inv.billedTotal === 0;
+  const vendorValid =
+    Boolean(inv.vendor && typeof inv.vendor === "string" && inv.vendor.trim().length > 0) &&
+    inv.vendorApproved;
+  const nearDuplicate = recentLedger.some(
+    (prev) =>
+      prev.vendor === inv.vendor &&
+      Math.abs(prev.billedTotal - inv.billedTotal) <= 0.01 * Math.max(inv.billedTotal, 1) &&
+      prev.invoiceNo !== inv.invoiceNo &&
+      (inv.daysSincePrev ?? prev.daysAgo) <= 30
+  );
+  const isDuplicate = inv.duplicate || nearDuplicate;
 
   const checks = [
-    { name: "1. Intake & Vendor Registry Tool", ok: inv.vendorApproved },
+    { name: "1. Intake & Vendor Registry Tool", ok: vendorValid },
     { name: "2. Purchase Order Registry Lookup", ok: inv.poMatch },
-    { name: "3. 2% Price Cap Check", ok: priceOk },
+    { name: "3. 2% Price Cap Check", ok: priceOk && currencyOk },
     { name: "4. Warehouse Delivery Tool", ok: inv.delivered },
-    { name: "5. Duplicate Ledger Shield", ok: !inv.duplicate },
+    { name: "5. Duplicate Ledger Shield", ok: !isDuplicate },
   ];
 
   const allOk = checks.every((c) => c.ok);
-  const blocked = !inv.vendorApproved || inv.duplicate;
+  const blocked = !vendorValid || isDuplicate;
   const decision = allOk ? "CLEARED" : blocked ? "BLOCKED" : "HOLD";
 
-  return { decision, diffPct, priceOk };
+  return { decision, diffPct, priceOk, currencyOk, vendorValid, isDuplicate };
 }
 
 const EDGE_CASES = [
@@ -84,6 +108,7 @@ const EDGE_CASES = [
     id: "EDGE-04",
     category: "Near-duplicate (same vendor & amount, new invoiceNo)",
     input: {
+      invoiceNo: "INV-9999",
       vendor: "Apex Cloud Supply Ltd.",
       poTotal: 4200,
       billedTotal: 4200,
@@ -91,9 +116,10 @@ const EDGE_CASES = [
       poMatch: true,
       delivered: true,
       duplicate: false,
+      daysSincePrev: 5,
     },
-    expected: "HOLD",
-    note: "Engine only checks a pre-computed duplicate boolean; cannot detect composite (vendor+amount+date) near-duplicates.",
+    expected: "BLOCKED",
+    note: "Near-duplicate (same vendor & amount within 30d window, different invoiceNo) is now blocked.",
   },
   {
     id: "EDGE-05",
@@ -177,13 +203,47 @@ const EDGE_CASES = [
       vendor: "Beacon Office Systems",
       poTotal: 1000,
       billedTotal: 1000,
+      currency: "EUR",
+      poCurrency: "USD",
       vendorApproved: true,
       poMatch: true,
       delivered: true,
       duplicate: false,
     },
     expected: "HOLD",
-    note: "Engine has no currency field; 1000 vs 1000 passes with 0% diff.",
+    note: "Mismatched currencies (EUR vs USD) now trigger HOLD.",
+  },
+  {
+    id: "EDGE-11",
+    category: "Zero PO total with zero billed amount",
+    input: {
+      vendor: "Meridian Industrial",
+      poTotal: 0,
+      billedTotal: 0,
+      vendorApproved: true,
+      poMatch: true,
+      delivered: true,
+      duplicate: false,
+    },
+    expected: "CLEARED",
+    note: "$0 PO with $0 billed is valid (0% diff).",
+  },
+  {
+    id: "EDGE-12",
+    category: "Same vendor & amount outside 30-day window (45 days)",
+    input: {
+      invoiceNo: "INV-9998",
+      vendor: "Apex Cloud Supply Ltd.",
+      poTotal: 4200,
+      billedTotal: 4200,
+      vendorApproved: true,
+      poMatch: true,
+      delivered: true,
+      duplicate: false,
+      daysSincePrev: 45,
+    },
+    expected: "CLEARED",
+    note: "Recurring monthly invoice >30 days apart is not flagged as near-duplicate.",
   },
 ];
 

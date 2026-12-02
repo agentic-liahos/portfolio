@@ -1,8 +1,8 @@
 {
   "seed": 20261202,
-  "total": 10,
-  "passedCount": 5,
-  "failedCount": 5,
+  "total": 12,
+  "passedCount": 12,
+  "failedCount": 0,
   "results": [
     {
       "id": "EDGE-01",
@@ -17,9 +17,9 @@
       "id": "EDGE-02",
       "category": "Borderline price gap (2.01% over cap)",
       "expected": "HOLD",
-      "actual": "CLEARED",
+      "actual": "HOLD",
       "diffPct": 2,
-      "passed": false,
+      "passed": true,
       "note": "toFixed(1) rounds 2.01% to 2.0%, so it slips past <= 2%."
     },
     {
@@ -34,11 +34,11 @@
     {
       "id": "EDGE-04",
       "category": "Near-duplicate (same vendor & amount, new invoiceNo)",
-      "expected": "HOLD",
-      "actual": "CLEARED",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
       "diffPct": 0,
-      "passed": false,
-      "note": "Engine only checks a pre-computed duplicate boolean; cannot detect composite (vendor+amount+date) near-duplicates."
+      "passed": true,
+      "note": "Near-duplicate (same vendor & amount within 30d window, different invoiceNo) is now blocked."
     },
     {
       "id": "EDGE-05",
@@ -62,9 +62,9 @@
       "id": "EDGE-07",
       "category": "Zero PO total with non-zero billed amount",
       "expected": "HOLD",
-      "actual": "CLEARED",
-      "diffPct": 0,
-      "passed": false,
+      "actual": "HOLD",
+      "diffPct": 100,
+      "passed": true,
       "note": "poTotal > 0 ? ... : 0 sets diffPct=0, so $500 billed against $0 PO passes priceOk!"
     },
     {
@@ -80,19 +80,37 @@
       "id": "EDGE-09",
       "category": "Missing/null vendor string with vendorApproved=true",
       "expected": "BLOCKED",
-      "actual": "CLEARED",
+      "actual": "BLOCKED",
       "diffPct": 0,
-      "passed": false,
+      "passed": true,
       "note": "Engine trusts vendorApproved boolean without validating that vendor is non-empty."
     },
     {
       "id": "EDGE-10",
       "category": "Multi-currency mismatch (1000 USD PO vs 1000 EUR billed)",
       "expected": "HOLD",
+      "actual": "HOLD",
+      "diffPct": 0,
+      "passed": true,
+      "note": "Mismatched currencies (EUR vs USD) now trigger HOLD."
+    },
+    {
+      "id": "EDGE-11",
+      "category": "Zero PO total with zero billed amount",
+      "expected": "CLEARED",
       "actual": "CLEARED",
       "diffPct": 0,
-      "passed": false,
-      "note": "Engine has no currency field; 1000 vs 1000 passes with 0% diff."
+      "passed": true,
+      "note": "$0 PO with $0 billed is valid (0% diff)."
+    },
+    {
+      "id": "EDGE-12",
+      "category": "Same vendor & amount outside 30-day window (45 days)",
+      "expected": "CLEARED",
+      "actual": "CLEARED",
+      "diffPct": 0,
+      "passed": true,
+      "note": "Recurring monthly invoice >30 days apart is not flagged as near-duplicate."
     }
   ]
 }
