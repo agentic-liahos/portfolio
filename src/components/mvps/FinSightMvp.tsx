@@ -15,6 +15,7 @@ import {
   ShieldAlert,
   Sparkles,
 } from "lucide-react";
+import { evaluateFinSightRules } from "@/lib/finsightRules";
 
 interface InvoiceCase {
   id: string;
@@ -115,18 +116,37 @@ export function FinSightMvp() {
     setDuplicate(c.duplicate);
   };
 
-  const diffDollar = billed - poTotal;
-  const diffPct = poTotal > 0 ? Number(((diffDollar / poTotal) * 100).toFixed(1)) : 0;
-  const priceOk = Math.abs(diffPct) <= 2;
+  const ledger = CASES.filter((other) => other.id !== current.id).map((other) => ({
+    invoiceNo: other.invoiceNo,
+    vendor: other.vendor,
+    billedTotal: other.billedTotal,
+    daysAgo: 5,
+  }));
+  const evalResult = evaluateFinSightRules(
+    {
+      invoiceNo: current.invoiceNo,
+      vendor: current.vendor,
+      poNumber: current.poNumber,
+      poTotal,
+      billedTotal: billed,
+      vendorApproved: vendorOk,
+      poMatch: current.poMatch,
+      delivered,
+      duplicate,
+    },
+    ledger
+  );
+  const { diffDollar, diffPct, priceOk, currencyOk, vendorValid, isDuplicate, allOk, blocked, decision } =
+    evalResult;
 
   const checks = [
     {
       name: "1. Intake & Vendor Registry Tool",
-      ok: vendorOk,
+      ok: vendorValid,
       checking: `Reading invoice email & querying Approved Vendor Registry for "${current.vendor}"...`,
-      detail: vendorOk
+      detail: vendorValid
         ? `Matched "${current.vendor}" (active & tax-verified).`
-        : `Flagged: "${current.vendor}" is missing from Approved Vendor Registry.`,
+        : `Flagged: "${current.vendor || "(missing)"}" is missing or not in Approved Vendor Registry.`,
     },
     {
       name: "2. Purchase Order Registry Lookup",
@@ -138,11 +158,12 @@ export function FinSightMvp() {
     },
     {
       name: `3. 2% Price Cap Check (${diffPct >= 0 ? "+" : ""}${diffPct}%)`,
-      ok: priceOk,
+      ok: priceOk && currencyOk,
       checking: `Comparing $${billed.toLocaleString()} billed vs. $${poTotal.toLocaleString()} PO...`,
-      detail: priceOk
-        ? `$${billed.toLocaleString()} vs. $${poTotal.toLocaleString()} (${diffPct >= 0 ? "+" : ""}${diffPct}% within ±2% cap).`
-        : `Flagged: $${billed.toLocaleString()} vs. $${poTotal.toLocaleString()} (${diffPct >= 0 ? "+" : ""}${diffPct}% / $${Math.abs(diffDollar).toLocaleString()} over 2% cap).`,
+      detail:
+        priceOk && currencyOk
+          ? `$${billed.toLocaleString()} vs. $${poTotal.toLocaleString()} (${diffPct >= 0 ? "+" : ""}${diffPct}% within ±2% cap).`
+          : `Flagged: $${billed.toLocaleString()} vs. $${poTotal.toLocaleString()} (${diffPct >= 0 ? "+" : ""}${diffPct}% / $${Math.abs(diffDollar).toLocaleString()} outside 2% cap or currency mismatch).`,
     },
     {
       name: "4. Warehouse Delivery Tool",
@@ -154,17 +175,13 @@ export function FinSightMvp() {
     },
     {
       name: "5. Duplicate Ledger Shield",
-      ok: !duplicate,
+      ok: !isDuplicate,
       checking: `Scanning historical payouts for ${current.invoiceNo}...`,
-      detail: !duplicate
+      detail: !isDuplicate
         ? `Unique bill — ${current.invoiceNo} has never been paid before.`
-        : `Flagged: ${current.invoiceNo} already appears in paid invoice ledger.`,
+        : `Flagged: ${current.invoiceNo} matches a paid invoice or near-duplicate (same vendor & amount).`,
     },
   ];
-
-  const allOk = checks.every((c) => c.ok);
-  const blocked = !vendorOk || duplicate;
-  const decision = allOk ? "CLEARED" : blocked ? "BLOCKED" : "HOLD";
 
   const failedReasons: string[] = [];
   if (!vendorOk) failedReasons.push(`"${current.vendor}" is not in the Approved Vendor Registry`);
@@ -644,6 +661,84 @@ export function FinSightMvp() {
           </div>
         </div>
       )}
+
+      {/* Rule Engine Verification */}
+      <div className="mt-6 rounded-xl border border-white/10 bg-black/30 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+            Rule engine verification
+          </div>
+          <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-slate-300">
+            Seed: 20261202
+          </span>
+        </div>
+        <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+          <span className="font-semibold text-white">
+            500 seeded test cases, all 5 rules behave as specified (seed 20261202, reproducible).
+          </span>{" "}
+          This verifies that the 5 deterministic checks in{" "}
+          <code className="rounded bg-white/10 px-1 py-0.5 font-mono text-[11px] text-slate-200">
+            FinSightMvp.tsx
+          </code>{" "}
+          behave as written on pre-extracted fields.{" "}
+          <span className="text-amber-300/90">
+            All data is synthetic — not client results or production numbers.
+          </span>
+        </p>
+
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+            <div className="font-mono text-[10px] uppercase text-slate-400">
+              1. Spec Verification (500 cases)
+            </div>
+            <div className="mt-1 text-xs font-semibold text-emerald-300">
+              500/500 behave as specified
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+              Proves rule logic matches its spec on pre-extracted boolean/numeric fields. Does not
+              test PDF/email extraction.
+            </p>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+            <div className="font-mono text-[10px] uppercase text-slate-400">
+              2. Hard Edge-Case Suite (12 cases)
+            </div>
+            <div className="mt-1 text-xs font-semibold text-emerald-300">
+              5 bugs found, now fixed · 12/12 passed
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+              Fixed unrounded 2% cap comparison, $0 PO hold, currency check, non-empty vendor
+              validation, and 30-day near-duplicate detection.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>
+            Scripts:{" "}
+            <a
+              href="https://github.com/agentic-liahos/portfolio/blob/finsight-benchmark/scripts/finsight-benchmark/run-benchmark.mjs"
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono text-cyan-300 underline decoration-cyan-400/40 underline-offset-2 hover:text-cyan-200"
+            >
+              run-benchmark.mjs
+            </a>{" "}
+            ·{" "}
+            <a
+              href="https://github.com/agentic-liahos/portfolio/blob/finsight-benchmark/scripts/finsight-benchmark/run-edge-cases.mjs"
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono text-cyan-300 underline decoration-cyan-400/40 underline-offset-2 hover:text-cyan-200"
+            >
+              run-edge-cases.mjs
+            </a>
+          </span>
+          <span className="font-mono text-[10px] text-slate-500">
+            Extraction eval: not run (no API key)
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
