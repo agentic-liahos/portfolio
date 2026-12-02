@@ -1,0 +1,45 @@
+{
+  "seed": 20261202,
+  "totalInvoices": 500,
+  "cleanInvoices": 350,
+  "errorInvoices": 150,
+  "overallDetectionRatePct": 100,
+  "errorCaught": 150,
+  "errorMissed": 0,
+  "falsePositiveRatePct": 0,
+  "cleanFalsePositives": 0,
+  "totalBatchMs": 2.118,
+  "avgPerInvoiceMs": 0.00424,
+  "byErrorType": {
+    "duplicate": {
+      "total": 30,
+      "caught": 30,
+      "missed": 0,
+      "detectionRatePct": 100
+    },
+    "price_gap_over_cap": {
+      "total": 30,
+      "caught": 30,
+      "missed": 0,
+      "detectionRatePct": 100
+    },
+    "missing_delivery": {
+      "total": 30,
+      "caught": 30,
+      "missed": 0,
+      "detectionRatePct": 100
+    },
+    "unapproved_vendor": {
+      "total": 30,
+      "caught": 30,
+      "missed": 0,
+      "detectionRatePct": 100
+    },
+    "po_mismatch": {
+      "total": 30,
+      "caught": 30,
+      "missed": 0,
+      "detectionRatePct": 100
+    }
+  }
+}

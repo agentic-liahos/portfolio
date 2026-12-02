@@ -644,6 +644,63 @@ export function FinSightMvp() {
           </div>
         </div>
       )}
+
+      {/* Synthetic Benchmark Results */}
+      <div className="mt-6 rounded-xl border border-white/10 bg-black/30 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+            Benchmark on 500 synthetic invoices
+          </div>
+          <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-slate-300">
+            Seed: 20261202
+          </span>
+        </div>
+        <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+          Reproducible run of the 5-stage deterministic rule logic on{" "}
+          <span className="font-semibold text-white">500 synthetic invoices</span> (350 clean,
+          150 with seeded errors: 30 each of duplicate, price gap over ±2% cap, missing delivery
+          receipt, unapproved vendor, PO mismatch).{" "}
+          <span className="text-amber-300/90">
+            Synthetic test data only — not client results or production numbers.
+          </span>
+        </p>
+
+        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div className="rounded-lg border border-white/10 bg-white/5 p-2.5">
+            <div className="font-mono text-[10px] uppercase text-slate-400">Detection Rate</div>
+            <div className="mt-0.5 text-sm font-bold text-emerald-300">100% (150/150)</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/5 p-2.5">
+            <div className="font-mono text-[10px] uppercase text-slate-400">False Positives</div>
+            <div className="mt-0.5 text-sm font-bold text-emerald-300">0% (0/350)</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/5 p-2.5">
+            <div className="font-mono text-[10px] uppercase text-slate-400">Batch Time</div>
+            <div className="mt-0.5 text-sm font-bold text-slate-100">2.553 ms</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/5 p-2.5">
+            <div className="font-mono text-[10px] uppercase text-slate-400">Avg / Invoice</div>
+            <div className="mt-0.5 text-sm font-bold text-slate-100">0.00511 ms</div>
+          </div>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>
+            Reproduce:{" "}
+            <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-slate-200">
+              node scripts/finsight-benchmark/run-benchmark.mjs
+            </code>
+          </span>
+          <a
+            href="https://github.com/sohail-akhtar/portfolio/blob/finsight-benchmark/scripts/finsight-benchmark/run-benchmark.mjs"
+            target="_blank"
+            rel="noreferrer"
+            className="font-mono text-cyan-300 underline decoration-cyan-400/40 underline-offset-2 hover:text-cyan-200"
+          >
+            scripts/finsight-benchmark/run-benchmark.mjs
+          </a>
+        </div>
+      </div>
     </div>
   );
 }
