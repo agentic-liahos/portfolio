@@ -15,6 +15,7 @@ import {
   ShieldAlert,
   Sparkles,
 } from "lucide-react";
+import { evaluateFinSightRules } from "@/lib/finsightRules";
 
 interface InvoiceCase {
   id: string;
@@ -115,20 +116,28 @@ export function FinSightMvp() {
     setDuplicate(c.duplicate);
   };
 
-  const diffDollar = billed - poTotal;
-  const rawDiffPct = poTotal > 0 ? (diffDollar / poTotal) * 100 : billed > 0 ? 100 : 0;
-  const diffPct = Number(rawDiffPct.toFixed(1));
-  const currencyOk = true; // Demo cases all use USD; engine supports invoiceCurrency === poCurrency
-  const priceOk = poTotal > 0 ? Math.abs(rawDiffPct) <= 2 : billed === 0;
-  const vendorValid = Boolean(current.vendor && current.vendor.trim().length > 0) && vendorOk;
-  const nearDuplicate = CASES.some(
-    (other) =>
-      other.id !== current.id &&
-      other.vendor === current.vendor &&
-      Math.abs(other.billedTotal - billed) <= 0.01 * Math.max(billed, 1) &&
-      other.invoiceNo !== current.invoiceNo
+  const ledger = CASES.filter((other) => other.id !== current.id).map((other) => ({
+    invoiceNo: other.invoiceNo,
+    vendor: other.vendor,
+    billedTotal: other.billedTotal,
+    daysAgo: 5,
+  }));
+  const evalResult = evaluateFinSightRules(
+    {
+      invoiceNo: current.invoiceNo,
+      vendor: current.vendor,
+      poNumber: current.poNumber,
+      poTotal,
+      billedTotal: billed,
+      vendorApproved: vendorOk,
+      poMatch: current.poMatch,
+      delivered,
+      duplicate,
+    },
+    ledger
   );
-  const isDuplicate = duplicate || nearDuplicate;
+  const { diffDollar, diffPct, priceOk, currencyOk, vendorValid, isDuplicate, allOk, blocked, decision } =
+    evalResult;
 
   const checks = [
     {
@@ -173,10 +182,6 @@ export function FinSightMvp() {
         : `Flagged: ${current.invoiceNo} matches a paid invoice or near-duplicate (same vendor & amount).`,
     },
   ];
-
-  const allOk = checks.every((c) => c.ok);
-  const blocked = !vendorValid || isDuplicate;
-  const decision = allOk ? "CLEARED" : blocked ? "BLOCKED" : "HOLD";
 
   const failedReasons: string[] = [];
   if (!vendorOk) failedReasons.push(`"${current.vendor}" is not in the Approved Vendor Registry`);

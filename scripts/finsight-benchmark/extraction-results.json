@@ -1,0 +1,29 @@
+{
+  "seed": 20261202,
+  "model": "gemini-3.8-flash",
+  "attempted": 20,
+  "completed": 0,
+  "failures": [
+    {
+      "id": "EXT-001",
+      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "id": "EXT-002",
+      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "id": "EXT-003",
+      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    }
+  ],
+  "fullInvoiceAccuracyPct": 0,
+  "fieldAccuracyPct": {
+    "vendor": 0,
+    "invoiceNo": 0,
+    "poNumber": 0,
+    "total": 0,
+    "currency": 0,
+    "date": 0
+  }
+}

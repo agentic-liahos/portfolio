@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { evaluateFinSightRules } from "../../src/lib/finsightRules.ts";
 
 const SEED = 20261202;
 
@@ -21,42 +22,6 @@ const RECENT_LEDGER = [
     daysAgo: 5,
   },
 ];
-
-function evaluateFinSightRules(inv, recentLedger = RECENT_LEDGER) {
-  const diffDollar = inv.billedTotal - inv.poTotal;
-  const rawDiffPct =
-    inv.poTotal > 0 ? (diffDollar / inv.poTotal) * 100 : inv.billedTotal > 0 ? 100 : 0;
-  const diffPct = Number(rawDiffPct.toFixed(1));
-  const invoiceCurrency = inv.currency ?? "USD";
-  const poCurrency = inv.poCurrency ?? "USD";
-  const currencyOk = invoiceCurrency === poCurrency;
-  const priceOk = inv.poTotal > 0 ? Math.abs(rawDiffPct) <= 2 : inv.billedTotal === 0;
-  const vendorValid =
-    Boolean(inv.vendor && typeof inv.vendor === "string" && inv.vendor.trim().length > 0) &&
-    inv.vendorApproved;
-  const nearDuplicate = recentLedger.some(
-    (prev) =>
-      prev.vendor === inv.vendor &&
-      Math.abs(prev.billedTotal - inv.billedTotal) <= 0.01 * Math.max(inv.billedTotal, 1) &&
-      prev.invoiceNo !== inv.invoiceNo &&
-      (inv.daysSincePrev ?? prev.daysAgo) <= 30
-  );
-  const isDuplicate = inv.duplicate || nearDuplicate;
-
-  const checks = [
-    { name: "1. Intake & Vendor Registry Tool", ok: vendorValid },
-    { name: "2. Purchase Order Registry Lookup", ok: inv.poMatch },
-    { name: "3. 2% Price Cap Check", ok: priceOk && currencyOk },
-    { name: "4. Warehouse Delivery Tool", ok: inv.delivered },
-    { name: "5. Duplicate Ledger Shield", ok: !isDuplicate },
-  ];
-
-  const allOk = checks.every((c) => c.ok);
-  const blocked = !vendorValid || isDuplicate;
-  const decision = allOk ? "CLEARED" : blocked ? "BLOCKED" : "HOLD";
-
-  return { decision, diffPct, priceOk, currencyOk, vendorValid, isDuplicate };
-}
 
 const EDGE_CASES = [
   {
@@ -248,7 +213,7 @@ const EDGE_CASES = [
 ];
 
 const results = EDGE_CASES.map((tc) => {
-  const actual = evaluateFinSightRules(tc.input);
+  const actual = evaluateFinSightRules(tc.input, RECENT_LEDGER);
   const passed = actual.decision === tc.expected;
   return {
     id: tc.id,

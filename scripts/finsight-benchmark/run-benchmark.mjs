@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
+import { evaluateFinSightRules } from "../../src/lib/finsightRules.ts";
 
 const SEED = 20261202;
 const TOTAL_INVOICES = 500;
@@ -49,29 +50,7 @@ function shuffle(rng, arr) {
   return arr;
 }
 
-/**
- * Exact 5-stage rule logic from src/components/mvps/FinSightMvp.tsx (lines 118-168).
- */
-function evaluateFinSightRules(inv) {
-  const diffDollar = inv.billedTotal - inv.poTotal;
-  const diffPct =
-    inv.poTotal > 0 ? Number(((diffDollar / inv.poTotal) * 100).toFixed(1)) : 0;
-  const priceOk = Math.abs(diffPct) <= 2;
-
-  const checks = [
-    { name: "1. Intake & Vendor Registry Tool", ok: inv.vendorApproved },
-    { name: "2. Purchase Order Registry Lookup", ok: inv.poMatch },
-    { name: "3. 2% Price Cap Check", ok: priceOk },
-    { name: "4. Warehouse Delivery Tool", ok: inv.delivered },
-    { name: "5. Duplicate Ledger Shield", ok: !inv.duplicate },
-  ];
-
-  const allOk = checks.every((c) => c.ok);
-  const blocked = !inv.vendorApproved || inv.duplicate;
-  const decision = allOk ? "CLEARED" : blocked ? "BLOCKED" : "HOLD";
-
-  return { decision, checks, diffPct };
-}
+// Uses evaluateFinSightRules imported from ../../src/lib/finsightRules.ts
 
 function generateDataset(seed) {
   const rng = createRng(seed);
