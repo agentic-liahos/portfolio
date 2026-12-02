@@ -8,8 +8,8 @@
   "errorMissed": 0,
   "falsePositiveRatePct": 0,
   "cleanFalsePositives": 0,
-  "totalBatchMs": 2.118,
-  "avgPerInvoiceMs": 0.00424,
+  "totalBatchMs": 1.932,
+  "avgPerInvoiceMs": 0.00386,
   "byErrorType": {
     "duplicate": {
       "total": 30,
